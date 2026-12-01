@@ -2,9 +2,18 @@
 
 [English](README.en.md)
 
-BeefTV 的 CanvasPro 修改版 Windows 安装包与模型配置包。上游项目为 [glanderness/BeefTV](https://github.com/glanderness/BeefTV)，本仓库由独立维护者发布修改版，不代表上游官方发行。
+BeefTV 的 CanvasPro 修改版 Windows、macOS 安装包与模型配置包。上游项目为 [glanderness/BeefTV](https://github.com/glanderness/BeefTV)，本仓库由独立维护者发布修改版，不代表上游官方发行。
 
 [下载安装包与配置文件](https://github.com/Namm-star/BeefTV-CanvasPro/releases/latest)
+
+| 系统 | 下载 |
+| --- | --- |
+| macOS Apple 芯片（M 系列） | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.2.5-canvaspro.20261201-macos/BeefTV-CanvasPro-v2.2.5-darwin-arm64-20261201.dmg) |
+| macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.2.5-canvaspro.20261201-macos/BeefTV-CanvasPro-v2.2.5-darwin-amd64-20261201.dmg) |
+| Windows x64 | [Windows 安装包与说明](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.2.5-canvaspro.20261124) |
+| 模型配置（421 款） | [下载最新完整 JSON](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.2.5-canvaspro.20261201-macos/20261130-suanli-v2-pack1.json) |
+
+Mac 用户打开对应架构的 DMG，将 BeefTV 拖入「应用程序」。Mac 包内置 421 款模型，保留配置包导入、协议适配、结果下载代理、ComfyUI 和任务取回修复，并修正明确直连设置与系统代理的冲突。应用使用 ad hoc 签名，未做 Apple Developer ID 签名或公证；首次打开可能需要在系统「隐私与安全性」中手动允许。原生构建与安装测试范围见 [Mac 发布说明](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.2.5-canvaspro.20261201-macos)。
 
 ## 安装与更新
 
@@ -12,7 +21,7 @@ BeefTV 的 CanvasPro 修改版 Windows 安装包与模型配置包。上游项�
 2. 在「模型配置」中填写自己的 CanvasPro API Key。
 3. 老用户升级后，如仍显示旧配置包，在「模型配置 → 模型配置包」预览并应用内置更新，或导入本次 Release 附带的 JSON 文件。
 
-支持 Windows x64。安装包未做代码签名。安装包与公开配置不包含用户 API Key、项目、数据库或代理设置；模型调用由所选 API 服务按其规则收费。
+Windows 安装包支持 x64，未做代码签名。所有安装包与公开配置不包含用户 API Key、项目、数据库或代理设置；模型调用由所选 API 服务按其规则收费。
 
 ## 本版变化
 
@@ -25,12 +34,12 @@ BeefTV 的 CanvasPro 修改版 Windows 安装包与模型配置包。上游项�
 - 移除上游 BeefTV 登录、余额、充值、官方账户连接与自动恢复入口。侧栏提供工作台设置和本修改版发布页，旧登录及充值接口不可用。
 - 关闭上游应用自动更新，后续版本从本仓库 Release 下载，避免安装回带有上游账户模块的官方版本。
 - 基于 BeefTV v2.2.5，保留 CanvasPro 原生模型配置、协议适配、结果下载代理和 ComfyUI 接入修正。
-- 内置执行引擎 3 和 393 款模型配置：文字 33 款、图片 59 款、视频 301 款。
+- Windows 安装包内置执行引擎 3 和 393 款模型；Mac 安装包内置最新 421 款：文字 33、图片 60、视频 328。Windows 用户也可导入最新 JSON 更新模型目录。
 - 为已适配的即梦系列增加临时参考素材上传，支持批次创建、上传、状态查询及恢复；本地参考素材无需另配图床。
 - 现有导入配置保持有效，可手动应用内置更新；运行中的任务继续使用原有协议快照。
 - 提供模型配置维护 Skill，后续可按最新 API 文档生成可导入的 JSON 配置包。
 
-发行构建对应修改提交 `dd6e667`。模型配置包版本为 `20261123-suanli-v1-pack1`；已使用该配置包的用户无需重新导入。升级会保留 CanvasPro 和其他自带 Key 的服务连接；原先使用上游官方账户的节点需要改选自带 Key 的模型服务。
+Windows 构建提交为 `dd6e667`，内置模型包为 `20261123-suanli-v1-pack1`；Mac 构建源码提交为 `e98632f`，内置模型包为 `20261130-suanli-v2-pack1`。已有导入配置不会被安装程序自动覆盖，需要在模型配置中应用内置更新或导入最新 JSON。升级会保留 CanvasPro 和其他自带 Key 的服务连接；原先使用上游官方账户的节点需要改选自带 Key 的模型服务。
 
 出现取回错误时，优先对原任务点击「继续取回」，不要直接重新生成。此修复需要更新程序，单独导入模型配置包不会更新取回逻辑。
 
