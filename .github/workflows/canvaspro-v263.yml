@@ -15,6 +15,11 @@ env:
   SOURCE_COMMIT: c90517d1d988a20c162e4008c617af4919a13fae
   RELEASE_TAG: v2.6.3-canvaspro.20261201
 
+  WINDOWS_ASSET: BeefTV-CanvasPro-v2.6.3-windows-amd64-20261201-setup.exe
+  WINDOWS_SHA256: 6723fd6c9120f34b8c8a2a1363422dd982b9aaff9a2d9ab8da353308431c970c
+  WINDOWS_PAYLOAD: BeefTV-CanvasPro-v2.6.3-windows-amd64-20261201-payload.json
+  WINDOWS_PAYLOAD_SHA256: 1b8e86e9d3f319bbee57ae12a0f37f35b36723142cdbca1a7db64a7f58abd918
+
 jobs:
   media-sources:
     runs-on: ubuntu-latest
@@ -165,5 +170,69 @@ jobs:
             source/dist/*smoke*.json
             source/dist/signature-*.txt
             source/dist/gatekeeper-*.txt
+          if-no-files-found: warn
+          retention-days: 7
+
+
+  windows-installer:
+    name: Verify native Windows installer
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch verified source and Windows installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          gh release download $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --pattern $env:SOURCE_ASSET --pattern $env:WINDOWS_ASSET --pattern $env:WINDOWS_PAYLOAD --dir $env:RUNNER_TEMP
+          if ($LASTEXITCODE -ne 0) { throw 'Release download failed' }
+          foreach ($pair in @(@($env:SOURCE_ASSET,$env:SOURCE_SHA256),@($env:WINDOWS_ASSET,$env:WINDOWS_SHA256),@($env:WINDOWS_PAYLOAD,$env:WINDOWS_PAYLOAD_SHA256))) {
+            $actual = (Get-FileHash -LiteralPath (Join-Path $env:RUNNER_TEMP $pair[0]) -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($actual -ne $pair[1]) { throw ('Checksum mismatch: '+$pair[0]) }
+          }
+          New-Item -ItemType Directory -Path source | Out-Null
+          tar -xzf (Join-Path $env:RUNNER_TEMP $env:SOURCE_ASSET) -C source
+          if ($LASTEXITCODE -ne 0) { throw 'Source extraction failed' }
+      - name: Extract and verify full payload
+        shell: pwsh
+        run: |
+          $extracted = Join-Path $env:RUNNER_TEMP 'installer-extracted'
+          $payload = Join-Path $env:RUNNER_TEMP 'installer-payload'
+          & 'C:\Program Files\7-Zip\7z.exe' x (Join-Path $env:RUNNER_TEMP $env:WINDOWS_ASSET) ('-o'+$extracted) -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Installer extraction failed' }
+          New-Item -ItemType Directory -Path $payload | Out-Null
+          foreach ($name in @('BeefTV.exe','agent-host','plugin-packages','cli')) {
+            Copy-Item -LiteralPath (Join-Path $extracted $name) -Destination $payload -Recurse
+          }
+          $manifest = Get-Content -LiteralPath (Join-Path $env:RUNNER_TEMP $env:WINDOWS_PAYLOAD) -Raw | ConvertFrom-Json -AsHashtable
+          if ($manifest.sourceCommit -ne $env:SOURCE_COMMIT) { throw 'Source identity mismatch' }
+          $actualFiles = @(Get-ChildItem -LiteralPath $payload -Recurse -File -Force)
+          if ($actualFiles.Count -ne $manifest.files.Count) { throw 'Payload file count mismatch' }
+          foreach ($file in $actualFiles) {
+            $relative = [IO.Path]::GetRelativePath($payload,$file.FullName).Replace('\','/')
+            $actual = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($actual -ne $manifest.files[$relative]) { throw ('Payload changed: '+$relative) }
+          }
+          "WINDOWS_PAYLOAD_DIR=$payload" >> $env:GITHUB_ENV
+      - name: Verify WebView probe and installer lifecycle
+        working-directory: source
+        shell: pwsh
+        run: |
+          python scripts/smoke-desktop-installer.py --platform windows-amd64 --probe-only
+          if ($LASTEXITCODE -ne 0) { throw 'WebView probe failed' }
+          python scripts/smoke-desktop-installer.py --platform windows-amd64 --installer (Join-Path $env:RUNNER_TEMP $env:WINDOWS_ASSET) --payload $env:WINDOWS_PAYLOAD_DIR
+          if ($LASTEXITCODE -ne 0) { throw 'Installer lifecycle failed' }
+          New-Item -ItemType Directory -Path dist -Force | Out-Null
+          @{version='v2.6.3';sourceCommit=$env:SOURCE_COMMIT;installerSHA256=$env:WINDOWS_SHA256;payloadVerified=$true;nativeInstallerLifecyclePassed=$true;paidRequests=0} | ConvertTo-Json | Set-Content -LiteralPath dist/windows-installer-smoke.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: canvaspro-windows-verification
+          path: source/dist/windows-installer-smoke.json
           if-no-files-found: warn
           retention-days: 7
