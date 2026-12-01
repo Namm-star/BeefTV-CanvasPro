@@ -6,7 +6,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  # GitHub only exposes draft release assets to a token with contents:write.
+  contents: write
 
 env:
   SOURCE_ASSET: BeefTV-CanvasPro-v2.2.5-macos-20261201-source.tar.gz
