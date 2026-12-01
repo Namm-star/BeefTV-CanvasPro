@@ -1,0 +1,108 @@
+name: Qualify preserved CanvasPro Intel build
+on:
+  push:
+    branches: [build/canvaspro-intel-resume-v264-20261201]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+env:
+  SOURCE_COMMIT: e246fc7cd97edda06d873fd0c72334016a0f8b45
+jobs:
+  intel:
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.1'
+      - name: Fetch preserved native payload and exact source
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          mkdir source
+          gh run download 46672956548 --repo "$GITHUB_REPOSITORY" --name canvaspro-darwin-amd64 --dir source/dist
+          gh run download 46672956548 --repo "$GITHUB_REPOSITORY" --name canvaspro-darwin-arm64 --dir arm
+          gh release download v2.6.4 --repo "$GITHUB_REPOSITORY" --pattern BeefTV-CanvasPro-v2.6.4-20261201-source.tar.gz --dir "$RUNNER_TEMP"
+          echo "7478747429486c56bebcf46ddea2ffba143cd2195c7f4fed36fbf2eb395fd141  $RUNNER_TEMP/BeefTV-CanvasPro-v2.6.4-20261201-source.tar.gz" | shasum -a 256 -c -
+          tar -xzf "$RUNNER_TEMP/BeefTV-CanvasPro-v2.6.4-20261201-source.tar.gz" -C source
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: source/backend/go.mod
+          cache-dependency-path: source/backend/go.sum
+      - name: Verify preserved DMG and mount its unchanged signed app
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          hdiutil verify source/dist/BeefTV-v2.6.4-darwin-amd64.dmg
+          mkdir "$RUNNER_TEMP/preserved-image"
+          hdiutil attach source/dist/BeefTV-v2.6.4-darwin-amd64.dmg -readonly -nobrowse -mountpoint "$RUNNER_TEMP/preserved-image"
+          codesign --verify --deep --strict "$RUNNER_TEMP/preserved-image/BeefTV.app"
+          shasum -a 256 "$RUNNER_TEMP/preserved-image/BeefTV.app/Contents/MacOS/BeefTV" > source/dist/preserved-executable-sha256.txt
+      - name: Package online update ZIP directly from preserved app
+        timeout-minutes: 8
+        working-directory: source/backend
+        run: go run ./cmd/update-release package --platform darwin-amd64 --input "$RUNNER_TEMP/preserved-image/BeefTV.app" --output ../dist/BeefTV-v2.6.4-darwin-amd64.zip
+      - name: Verify extracted ZIP signatures for both Mac architectures
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          mkdir -p source/backend/cmd/desktop/build/bin "$RUNNER_TEMP/arm-zip"
+          ditto -xk source/dist/BeefTV-v2.6.4-darwin-amd64.zip source/backend/cmd/desktop/build/bin
+          ditto -xk arm/BeefTV-v2.6.4-darwin-arm64.zip "$RUNNER_TEMP/arm-zip"
+          codesign --verify --deep --strict source/backend/cmd/desktop/build/bin/BeefTV.app
+          codesign --verify --deep --strict "$RUNNER_TEMP/arm-zip/BeefTV.app"
+          cmp "$RUNNER_TEMP/preserved-image/BeefTV.app/Contents/MacOS/BeefTV" source/backend/cmd/desktop/build/bin/BeefTV.app/Contents/MacOS/BeefTV
+          hdiutil detach "$RUNNER_TEMP/preserved-image"
+      - name: Check packaged updater without opening a workspace
+        timeout-minutes: 2
+        working-directory: source
+        run: |
+          python - <<'PY'
+          import json,os,pathlib,subprocess
+          p=subprocess.run(['backend/cmd/desktop/build/bin/BeefTV.app/Contents/MacOS/BeefTV','--desktop-update-status','--data-dir',os.environ['RUNNER_TEMP']+'/updater-status'],capture_output=True,text=True,timeout=30,check=True)
+          s=json.loads(p.stdout);assert s['status']=='idle' and s['currentVersion']=='v2.6.4',s
+          pathlib.Path('dist/updater-status-darwin-amd64.json').write_text(json.dumps(s,indent=2))
+          print(s)
+          PY
+      - name: Record signatures and Gatekeeper assessment
+        timeout-minutes: 3
+        working-directory: source
+        run: |
+          app=backend/cmd/desktop/build/bin/BeefTV.app
+          codesign -dvv "$app" 2> dist/signature-darwin-amd64.txt
+          set +e
+          spctl --assess --type execute --verbose=4 "$app" > dist/gatekeeper-darwin-amd64.txt 2>&1
+          echo "Gatekeeper exit status: $?" >> dist/gatekeeper-darwin-amd64.txt
+      - name: Native startup and existing model settings
+        timeout-minutes: 5
+        run: python source/scripts/smoke-canvaspro-settings.py --app "$PWD/source/backend/cmd/desktop/build/bin/BeefTV.app" --source-commit "$SOURCE_COMMIT" --report "$PWD/source/dist/canvaspro-smoke-darwin-amd64.json"
+      - name: Native installer lifecycle and preserved data
+        timeout-minutes: 10
+        working-directory: source
+        run: python scripts/smoke-desktop-installer.py --platform darwin-amd64 --installer dist/BeefTV-v2.6.4-darwin-amd64.dmg --payload backend/cmd/desktop/build/bin/BeefTV.app
+      - name: Finalize original installer and checksums
+        working-directory: source
+        run: |
+          set -euo pipefail
+          mv dist/BeefTV-v2.6.4-darwin-amd64.dmg dist/BeefTV-CanvasPro-v2.6.4-darwin-amd64-20261201.dmg
+          (cd dist && shasum -a 256 *.dmg *.zip *ffmpeg-darwin-amd64-sources.tar.gz > SHA256SUMS-darwin-amd64.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: canvaspro-darwin-amd64-qualified
+          path: |
+            source/dist/*.dmg
+            source/dist/*.zip
+            source/dist/*ffmpeg-darwin-*-sources.tar.gz
+            source/dist/*.json
+            source/dist/*.txt
+          if-no-files-found: warn
+          retention-days: 7
+
