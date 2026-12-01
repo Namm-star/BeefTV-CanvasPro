@@ -1,0 +1,72 @@
+name: Sign CanvasPro desktop update
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Stable version matching the draft tag and source VERSION
+        required: true
+      source_asset:
+        description: Source tar.gz asset already uploaded to the draft
+        required: true
+      source_sha256:
+        description: Verified SHA-256 of the source archive
+        required: true
+      source_commit:
+        description: Full application source commit
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sign-canvaspro-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    if: github.repository == 'Namm-star/BeefTV-CanvasPro'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VERSION: ${{ inputs.version }}
+      SOURCE_ASSET: ${{ inputs.source_asset }}
+      SOURCE_SHA256: ${{ inputs.source_sha256 }}
+      SOURCE_COMMIT: ${{ inputs.source_commit }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate immutable draft and fetch verified payloads
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$SOURCE_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$SOURCE_ASSET" =~ ^BeefTV-CanvasPro-v[0-9.]+-[0-9]{8}-source\.tar\.gz$ ]]
+          gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" --json isDraft,assets > draft.json
+          python -c 'import json; r=json.load(open("draft.json")); assert r["isDraft"] and not any(a["name"]=="desktop-update.json" for a in r["assets"]), "Only an unsigned draft may be signed"'
+          mkdir artifacts source
+          gh release download "$VERSION" --repo "$GITHUB_REPOSITORY" --pattern "$SOURCE_ASSET" --pattern "BeefTV-$VERSION-*.zip" --dir artifacts
+          echo "$SOURCE_SHA256  artifacts/$SOURCE_ASSET" | sha256sum -c -
+          tar -xzf "artifacts/$SOURCE_ASSET" -C source
+          python -c 'import json,os,pathlib; p=pathlib.Path("source"); assert (p/"VERSION").read_text().strip()==os.environ["VERSION"]; assert json.loads((p/"release-source.json").read_text())["sourceCommit"]==os.environ["SOURCE_COMMIT"]; c=json.loads((p/"desktop-updater.json").read_text()); assert c["repository"]==os.environ["GITHUB_REPOSITORY"]'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: source/backend/go.mod
+          cache-dependency-path: source/backend/go.sum
+      - name: Sign all three native update archives and verify signature
+        env:
+          BEEFTV_UPDATER_PRIVATE_KEY: ${{ secrets.BEEFTV_UPDATER_PRIVATE_KEY }}
+          BEEFTV_UPDATER_PUBLIC_KEY: ${{ vars.BEEFTV_UPDATER_PUBLIC_KEY }}
+        run: bash source/scripts/sign-canvaspro-release.sh "$VERSION" "$SOURCE_COMMIT" artifacts
+      - name: Upload signed manifest to draft for final review
+        run: gh release upload "$VERSION" --repo "$GITHUB_REPOSITORY" artifacts/desktop-update.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-desktop-update
+          path: artifacts/desktop-update.json
+          if-no-files-found: error
+          retention-days: 7
+
