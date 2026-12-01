@@ -20,14 +20,15 @@ jobs:
       - name: Wait for both native qualification workflows
         run: |
           set -euo pipefail
-          for run in 46672956548 46676301657; do
+          for run in 46680856973 46676301657; do
             gh run watch "$run" --repo "$GITHUB_REPOSITORY" --exit-status --interval 30
           done
       - name: Fetch all qualified build outputs and immutable source
         run: |
           set -euo pipefail
           mkdir dist source artifacts
-          gh run download 46672956548 --repo "$GITHUB_REPOSITORY" --pattern 'canvaspro-darwin-*' --dir artifacts
+          gh run download 46672956548 --repo "$GITHUB_REPOSITORY" --name canvaspro-darwin-arm64 --dir artifacts/arm
+          gh run download 46680856973 --repo "$GITHUB_REPOSITORY" --name canvaspro-darwin-amd64-qualified --dir artifacts/intel
           gh release download v2.6.4 --repo "$GITHUB_REPOSITORY" --pattern BeefTV-v2.6.4-windows-amd64.zip --pattern BeefTV-CanvasPro-v2.6.4-windows-amd64-20261201-payload.json --pattern BeefTV-v2.6.4-ffmpeg-wasm-sources.tar.gz --pattern BeefTV-CanvasPro-v2.6.4-20261201-source.tar.gz --dir dist
           echo '7478747429486c56bebcf46ddea2ffba143cd2195c7f4fed36fbf2eb395fd141  dist/BeefTV-CanvasPro-v2.6.4-20261201-source.tar.gz' | sha256sum -c -
           tar -xzf dist/BeefTV-CanvasPro-v2.6.4-20261201-source.tar.gz -C source
@@ -46,4 +47,3 @@ jobs:
             dist/SHA256SUMS-*.txt
           if-no-files-found: warn
           retention-days: 7
-
