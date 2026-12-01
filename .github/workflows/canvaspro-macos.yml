@@ -10,9 +10,9 @@ permissions:
   contents: write
 
 env:
-  SOURCE_ASSET: BeefTV-CanvasPro-v2.2.5-macos-20261201-source.tar.gz
-  SOURCE_SHA256: 561d3708db8151058680be7e98bf19d78a30a149e7de3d5f5141ea98ad82dd83
-  SOURCE_COMMIT: e69cb07493230abe2a54811681c6ef295c835dbf
+  SOURCE_ASSET: BeefTV-CanvasPro-v2.2.5-macos-20261201-source-r2.tar.gz
+  SOURCE_SHA256: 4ffdced9ee3b9a7c504dfeec5abf77a45ea7c5262b33e17d3c0b0cf23d6580a6
+  SOURCE_COMMIT: e98632f94ffebd7900363c0f966cd9aa45d5fbaf
   RELEASE_TAG: v2.2.5-canvaspro.20261201-macos
 
 jobs:
