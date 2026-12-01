@@ -153,17 +153,18 @@ jobs:
         run: |
           set -euo pipefail
           mv 'dist/BeefTV-v2.6.3-${{ matrix.platform }}.dmg' 'dist/BeefTV-CanvasPro-v2.6.3-${{ matrix.platform }}-20261201.dmg'
-          (cd dist && shasum -a 256 *.dmg *ffprobe*sources.tar.gz > SHA256SUMS-${{ matrix.platform }}.txt)
+          (cd dist && shasum -a 256 *.dmg *ffmpeg-${{ matrix.platform }}-sources.tar.gz > SHA256SUMS-${{ matrix.platform }}.txt)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: canvaspro-${{ matrix.platform }}
           path: |
             source/dist/*.dmg
-            source/dist/*ffprobe*sources.tar.gz
+            source/dist/*ffmpeg-darwin-*-sources.tar.gz
             source/dist/SHA256SUMS-*.txt
             source/dist/*smoke*.json
             source/dist/signature-*.txt
             source/dist/gatekeeper-*.txt
           if-no-files-found: warn
           retention-days: 7
+

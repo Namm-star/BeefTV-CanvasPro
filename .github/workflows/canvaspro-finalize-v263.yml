@@ -1,0 +1,42 @@
+name: Finalize verified CanvasPro macOS artifacts
+on:
+  push:
+    branches: [build/finalize-canvaspro-v263-20261201]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  finalize:
+    name: Finalize ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            platform: darwin-arm64
+          - os: macos-15-intel
+            platform: darwin-amd64
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - name: Fetch verified source recipe
+        run: |
+          set -euo pipefail
+          gh release download v2.6.3-canvaspro.20261201 --repo "$GITHUB_REPOSITORY" --pattern BeefTV-CanvasPro-v2.6.3-20261201-source.tar.gz
+          echo '173d3a9a600384c0eafb3ce083066947a8555aa5f56eed8809e17522b3b81e18  BeefTV-CanvasPro-v2.6.3-20261201-source.tar.gz' | shasum -a 256 -c -
+          mkdir source
+          tar -xzf BeefTV-CanvasPro-v2.6.3-20261201-source.tar.gz -C source
+      - name: Verify native qualification and finalize matching artifacts
+        run: python scripts/finalize-macos-artifact.py --platform '${{ matrix.platform }}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: canvaspro-${{ matrix.platform }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 7
