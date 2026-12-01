@@ -105,8 +105,8 @@ jobs:
       - name: Native protocol and workspace verification
         working-directory: source/backend
         env:
-          BEEFTV_MODEL_PACK_TEST_FILE: ../model-packs/canvaspro-models.json
-          BEEFTV_MODEL_PACK_TEST_FIXTURES: ../release-tests/document-fixtures.json
+          BEEFTV_MODEL_PACK_TEST_FILE: ${{ github.workspace }}/source/model-packs/canvaspro-models.json
+          BEEFTV_MODEL_PACK_TEST_FIXTURES: ${{ github.workspace }}/source/release-tests/document-fixtures.json
         run: |
           set -euo pipefail
           go test ./internal/canvasprocontract ./internal/workspace ./internal/desktopnet ./internal/protocol
