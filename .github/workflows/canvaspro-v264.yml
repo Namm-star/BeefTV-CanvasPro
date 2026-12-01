@@ -1,0 +1,195 @@
+name: Build CanvasPro macOS installers
+
+on:
+  push:
+    branches: [build/canvaspro-v264-20261201]
+  workflow_dispatch:
+
+permissions:
+  # GitHub only exposes draft release assets to a token with contents:write.
+  contents: write
+
+env:
+  SOURCE_ASSET: BeefTV-CanvasPro-v2.6.4-20261201-source.tar.gz
+  SOURCE_SHA256: 7478747429486c56bebcf46ddea2ffba143cd2195c7f4fed36fbf2eb395fd141
+  SOURCE_COMMIT: e246fc7cd97edda06d873fd0c72334016a0f8b45
+  RELEASE_TAG: v2.6.4
+
+jobs:
+  media-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch verified release source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$SOURCE_ASSET" --dir "$RUNNER_TEMP"
+          echo "$SOURCE_SHA256  $RUNNER_TEMP/$SOURCE_ASSET" | sha256sum -c -
+          mkdir source
+          tar -xzf "$RUNNER_TEMP/$SOURCE_ASSET" -C source
+      - name: Package corresponding browser media sources
+        working-directory: source
+        run: |
+          python scripts/package-wasm-sources.py --version v2.6.4
+          python scripts/package-wasm-sources.py --verify dist/BeefTV-v2.6.4-ffmpeg-wasm-sources.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-wasm-sources
+          path: source/dist/*-sources.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  native:
+    needs: media-sources
+    name: Build ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            platform: darwin-arm64
+            target: darwin/arm64
+          - os: macos-15-intel
+            platform: darwin-amd64
+            target: darwin/amd64
+    env:
+      GOTOOLCHAIN: local
+      CGO_ENABLED: '1'
+      GIN_MODE: release
+      BEEFTV_WAILS_PLATFORM: ${{ matrix.target }}
+      BEEFTV_SKIP_LOCAL_VERIFY: '1'
+      BEEFTV_SOURCE_DOWNLOAD_BASE: https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch verified release source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$SOURCE_ASSET" --dir "$RUNNER_TEMP"
+          echo "$SOURCE_SHA256  $RUNNER_TEMP/$SOURCE_ASSET" | shasum -a 256 -c -
+          mkdir source
+          tar -xzf "$RUNNER_TEMP/$SOURCE_ASSET" -C source
+          echo "VITE_BUILD_COMMIT=${SOURCE_COMMIT:0:7}" >> "$GITHUB_ENV"
+          echo "BEEFTV_EXTRA_LDFLAGS=-X infinite-canvas/backend/internal/buildinfo.Commit=${SOURCE_COMMIT:0:7}" >> "$GITHUB_ENV"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: source/backend/go.mod
+          cache-dependency-path: source/backend/go.sum
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.1'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Select bundled Node runtime
+        run: node -e 'const fs=require("fs"),p=require("path");fs.appendFileSync(process.env.GITHUB_ENV,`BEEFTV_NODE_RUNTIME=${p.dirname(p.dirname(process.execPath))}\n`);'
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-wasm-sources
+          path: source/dist
+      - name: Reuse verified native media runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          previous=v2.6.3-canvaspro.20261201
+          installer=BeefTV-CanvasPro-v2.6.3-${{ matrix.platform }}-20261201.dmg
+          packet=BeefTV-v2.6.3-ffmpeg-${{ matrix.platform }}-sources.tar.gz
+          gh release download "$previous" --repo "$GITHUB_REPOSITORY" --pattern "$installer" --pattern "$packet" --pattern SHA256SUMS.txt --dir "$RUNNER_TEMP/prior"
+          (cd "$RUNNER_TEMP/prior" && grep -E " ($installer|$packet)$" SHA256SUMS.txt | shasum -a 256 -c -)
+          mkdir "$RUNNER_TEMP/media-mount"
+          hdiutil attach "$RUNNER_TEMP/prior/$installer" -readonly -nobrowse -mountpoint "$RUNNER_TEMP/media-mount"
+          ditto "$RUNNER_TEMP/media-mount/BeefTV.app/Contents/Resources/agent-host/media-runtime" "$RUNNER_TEMP/media-runtime"
+          hdiutil detach "$RUNNER_TEMP/media-mount"
+          echo "BEEFTV_MEDIA_RUNTIME=$RUNNER_TEMP/media-runtime" >> "$GITHUB_ENV"
+          echo "BEEFTV_MEDIA_SOURCE_PACKET=$RUNNER_TEMP/prior/$packet" >> "$GITHUB_ENV"
+      - name: Build bundled protocol packages
+        working-directory: source
+        run: sh plugin-packages/build-packages.sh
+      - name: Native protocol and workspace verification
+        working-directory: source/backend
+        env:
+          BEEFTV_MODEL_PACK_TEST_FILE: ${{ github.workspace }}/source/model-packs/canvaspro-models.json
+          BEEFTV_MODEL_PACK_TEST_FIXTURES: ${{ github.workspace }}/source/release-tests/document-fixtures.json
+        run: |
+          set -euo pipefail
+          go test ./cmd/update-release ./internal/desktopupdate ./internal/canvasprocontract ./internal/workspace ./internal/desktopnet ./internal/protocol ./internal/database ./internal/generation ./internal/outbound ./internal/modelcatalog ./internal/mediaattempt ./internal/taskruntime
+          go test ./cmd/desktop -run 'Update|PackagedUpdate'
+          go test ./internal/taskdelivery -run '^TestCloudflare524'
+          go test ./internal/handler -run '^TestModelPackDocumentExamples$' -count=1 -v
+      - name: Verify bundled assistant and source notices
+        working-directory: source
+        run: |
+          set -euo pipefail
+          env -u BEEFTV_SOURCE_DOWNLOAD_BASE node --test scripts/distribution-notices.test.mjs
+          bun test scripts/package-agent-host.test.mjs
+          node --test plugin-packages/beeftv-plugin-comfyui/workflow.test.mjs
+          (cd agent-host && bun install --frozen-lockfile && bun test byok-protocols.test.mjs startup-resilience.test.mjs)
+          node scripts/structure-budget.mjs
+      - name: Build native macOS application
+        working-directory: source
+        run: |
+          set -euo pipefail
+          bash scripts/build-beeftv-release.sh
+      - name: Package native DMG
+        working-directory: source
+        run: |
+          python scripts/package-desktop-installer.py --platform '${{ matrix.platform }}'
+          (cd backend && go run ./cmd/update-release package --platform '${{ matrix.platform }}' --input cmd/desktop/build/bin/BeefTV.app --output '../dist/BeefTV-v2.6.4-${{ matrix.platform }}.zip')
+          backend/cmd/desktop/build/bin/BeefTV.app/Contents/MacOS/BeefTV --desktop-update-status --data-dir "$RUNNER_TEMP/updater-status" > 'dist/updater-status-${{ matrix.platform }}.json'
+          python -c 'import json; s=json.load(open("dist/updater-status-${{ matrix.platform }}.json")); assert s["status"]=="idle" and s["currentVersion"]=="v2.6.4",s'
+
+      - name: Verify signatures and record Gatekeeper assessment
+        working-directory: source
+        run: |
+          set -euo pipefail
+          app=backend/cmd/desktop/build/bin/BeefTV.app
+          codesign --verify --deep --strict "$app"
+          codesign -dvv "$app" 2> dist/signature-${{ matrix.platform }}.txt
+          set +e
+          spctl --assess --type execute --verbose=4 "$app" > dist/gatekeeper-${{ matrix.platform }}.txt 2>&1
+          status=$?
+          set -e
+          echo "Gatekeeper exit status: $status" >> dist/gatekeeper-${{ matrix.platform }}.txt
+      - name: Test CanvasPro native startup and existing settings
+        run: |
+          python source/scripts/smoke-canvaspro-settings.py --app "$PWD/source/backend/cmd/desktop/build/bin/BeefTV.app" --source-commit "$SOURCE_COMMIT" --report "$PWD/source/dist/canvaspro-smoke-${{ matrix.platform }}.json"
+      - name: Test installer lifecycle and preserved user data
+        working-directory: source
+        run: |
+          python scripts/smoke-desktop-installer.py --platform '${{ matrix.platform }}' --installer 'dist/BeefTV-v2.6.4-${{ matrix.platform }}.dmg' --payload backend/cmd/desktop/build/bin/BeefTV.app
+      - name: Name release installer and checksums
+        working-directory: source
+        run: |
+          set -euo pipefail
+          mv 'dist/BeefTV-v2.6.4-${{ matrix.platform }}.dmg' 'dist/BeefTV-CanvasPro-v2.6.4-${{ matrix.platform }}-20261201.dmg'
+          (cd dist && shasum -a 256 *.dmg *.zip *ffmpeg-${{ matrix.platform }}-sources.tar.gz > SHA256SUMS-${{ matrix.platform }}.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: canvaspro-${{ matrix.platform }}
+          path: |
+            source/dist/*.dmg
+            source/dist/*.zip
+            source/dist/updater-status-*.json
+            source/dist/*ffmpeg-darwin-*-sources.tar.gz
+            source/dist/SHA256SUMS-*.txt
+            source/dist/*smoke*.json
+            source/dist/signature-*.txt
+            source/dist/gatekeeper-*.txt
+          if-no-files-found: warn
+          retention-days: 7
+
+
