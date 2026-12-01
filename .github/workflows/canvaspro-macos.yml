@@ -99,6 +99,9 @@ jobs:
         with:
           name: macos-wasm-sources
           path: source/dist
+      - name: Build bundled protocol packages
+        working-directory: source
+        run: sh plugin-packages/build-packages.sh
       - name: Native protocol and workspace verification
         working-directory: source/backend
         env:
@@ -119,7 +122,6 @@ jobs:
         working-directory: source
         run: |
           set -euo pipefail
-          sh plugin-packages/build-packages.sh
           bash scripts/build-beeftv-release.sh
       - name: Package native DMG
         working-directory: source
