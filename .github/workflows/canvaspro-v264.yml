@@ -108,7 +108,7 @@ jobs:
           installer=BeefTV-CanvasPro-v2.6.3-${{ matrix.platform }}-20261201.dmg
           packet=BeefTV-v2.6.3-ffmpeg-${{ matrix.platform }}-sources.tar.gz
           gh release download "$previous" --repo "$GITHUB_REPOSITORY" --pattern "$installer" --pattern "$packet" --pattern SHA256SUMS.txt --dir "$RUNNER_TEMP/prior"
-          (cd "$RUNNER_TEMP/prior" && grep -E " ($installer|$packet)$" SHA256SUMS.txt | shasum -a 256 -c -)
+          (cd "$RUNNER_TEMP/prior" && tr -d '\r' < SHA256SUMS.txt | grep -E " ($installer|$packet)$" | shasum -a 256 -c -)
           mkdir "$RUNNER_TEMP/media-mount"
           hdiutil attach "$RUNNER_TEMP/prior/$installer" -readonly -nobrowse -mountpoint "$RUNNER_TEMP/media-mount"
           ditto "$RUNNER_TEMP/media-mount/BeefTV.app/Contents/Resources/agent-host/media-runtime" "$RUNNER_TEMP/media-runtime"
