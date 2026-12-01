@@ -38,3 +38,8 @@ Use Continue Retrieval on the original task when delivery fails. Importing a mod
 ## License and attribution
 
 Upstream [LICENSE](LICENSE), [NOTICE](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md) are retained. Historical MIT material, BeefTV Source Available License 1.0 material and third-party components retain their respective terms. Corresponding custom and media component source links are included with releases and in-app notices.
+
+
+## Release maintenance
+
+Only complete desktop releases containing all three platform update ZIPs and the signed `desktop-update.json` may be marked latest. Model-pack-only releases must not become latest, or desktop update checks will lose their feed. Use the “Sign CanvasPro desktop update” Actions workflow; its private key stays in a repository Secret and is never bundled with the app or source archive.

@@ -38,3 +38,8 @@ Windows 安装包未做代码签名。macOS 包使用 ad hoc 签名，未做 App
 ## 许可证与来源
 
 保留上游 [LICENSE](LICENSE)、[NOTICE](NOTICE) 和 [第三方声明](THIRD_PARTY_NOTICES.md)。历史 MIT 部分、BeefTV Source Available License 1.0 部分及第三方组件分别保留原条款。对应定制源码与媒体组件源码链接随发布页和应用内声明提供。
+
+
+## 维护发布
+
+只有包含三个平台更新 ZIP 和签名清单 `desktop-update.json` 的完整桌面版本才能标记为 latest。单独发布模型配置包时不要标记 latest，以免中断程序的更新检查。签名流程位于 Actions 的 “Sign CanvasPro desktop update”，私钥保留在仓库 Secret 中，不进入应用或源码包。
