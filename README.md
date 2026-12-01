@@ -6,12 +6,12 @@
 
 | 系统或文件 | 下载 |
 | --- | --- |
-| Windows x64 | [Windows 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.3-canvaspro.20261201/BeefTV-CanvasPro-v2.6.3-windows-amd64-20261201-setup.exe) |
-| macOS Apple 芯片 | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.3-canvaspro.20261201/BeefTV-CanvasPro-v2.6.3-darwin-arm64-20261201.dmg) |
-| macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.3-canvaspro.20261201/BeefTV-CanvasPro-v2.6.3-darwin-amd64-20261201.dmg) |
-| 421 款模型配置 | [完整 JSON 配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.3-canvaspro.20261201/20261130-suanli-v2-pack1.json) |
+| Windows x64 | [Windows 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.4/BeefTV-CanvasPro-v2.6.4-windows-amd64-20261201-setup.exe) |
+| macOS Apple 芯片 | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.4/BeefTV-CanvasPro-v2.6.4-darwin-arm64-20261201.dmg) |
+| macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.4/BeefTV-CanvasPro-v2.6.4-darwin-amd64-20261201.dmg) |
+| 436 款模型配置 | [完整 JSON 配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.4/20261201-suanli-v1-pack1.json) |
 
-完整文件、SHA256 校验和与验收说明见 [发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.6.3-canvaspro.20261201)。
+完整文件、SHA256 校验和与验收说明见 [发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.6.4)。
 
 ## 安装与升级
 
@@ -19,7 +19,9 @@
 2. 在「模型配置」填写自己的 CanvasPro API Key，自动读取可用型号。
 3. 已导入的模型配置包继续优先使用。需要切换到内置新包时，预览并应用内置更新，或导入发布页的 JSON。
 
-本版内置执行引擎 3 和 421 款模型：文字 33、图片 60、视频 328。升级保留已有 Key、项目、历史任务、下载代理、ComfyUI 设置和已导入的配置包；运行中的任务沿用原协议快照。
+本版内置执行引擎 3 和 436 款模型：文字 33、图片 60、视频 343。升级保留已有 Key、项目、历史任务、下载代理、ComfyUI 设置和已导入的配置包；运行中的任务沿用原协议快照。
+
+从 v2.6.4 起，左下角更新按钮可检查、下载并安装定制版更新。旧版曾关闭更新功能，需要先手动安装本版一次；以后无需重复下载安装包。安装前会保存当前工作，支持断点续传和安装失败回滚。
 
 ## 定制功能
 
@@ -27,7 +29,7 @@
 - 即梦等已适配协议的临时素材上传、原任务查询与结果取回；下载恢复不会再次提交生成。
 - 可开关的结果下载代理、下载测速、模型搜索与直连 ComfyUI 修正。
 - 接入 v2.6.3 的 Agent、画布改进、任务副作用队列及磁盘流式视频下载。
-- 官方 BeefTV 登录、余额、充值、账户连接和自动恢复入口继续移除。上游自动更新保持关闭，后续定制版从本仓库下载。
+- 官方 BeefTV 登录、余额、充值、账户连接和自动恢复入口继续移除。在线更新只读取本仓库，使用独立签名并校验下载包。
 
 Windows 安装包未做代码签名。macOS 包使用 ad hoc 签名，未做 Apple Developer ID 签名或公证，首次打开可能需要在「隐私与安全性」中允许。安装包、配置包和公开源码不包含用户的 API Key、工作区数据库或个人代理配置；模型调用由用户选择的 API 服务结算。
 

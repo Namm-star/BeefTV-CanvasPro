@@ -6,12 +6,12 @@ An independently maintained CanvasPro build based on [BeefTV v2.6.3 stable](http
 
 | Platform or file | Download |
 | --- | --- |
-| Windows x64 | [Windows installer](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.3-canvaspro.20261201/BeefTV-CanvasPro-v2.6.3-windows-amd64-20261201-setup.exe) |
-| macOS Apple silicon | [Apple silicon DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.3-canvaspro.20261201/BeefTV-CanvasPro-v2.6.3-darwin-arm64-20261201.dmg) |
-| macOS Intel | [Intel DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.3-canvaspro.20261201/BeefTV-CanvasPro-v2.6.3-darwin-amd64-20261201.dmg) |
-| Model pack, 421 models | [Complete JSON](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.3-canvaspro.20261201/20261130-suanli-v2-pack1.json) |
+| Windows x64 | [Windows installer](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.4/BeefTV-CanvasPro-v2.6.4-windows-amd64-20261201-setup.exe) |
+| macOS Apple silicon | [Apple silicon DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.4/BeefTV-CanvasPro-v2.6.4-darwin-arm64-20261201.dmg) |
+| macOS Intel | [Intel DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.4/BeefTV-CanvasPro-v2.6.4-darwin-amd64-20261201.dmg) |
+| Model pack, 436 models | [Complete JSON](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.4/20261201-suanli-v1-pack1.json) |
 
-See the [release page](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.6.3-canvaspro.20261201) for all files, SHA256 checksums and verification details.
+See the [release page](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.6.4) for all files, SHA256 checksums and verification details.
 
 ## Install and upgrade
 
@@ -19,7 +19,9 @@ See the [release page](https://github.com/Namm-star/BeefTV-CanvasPro/releases/ta
 2. Enter your own CanvasPro API key in Model Settings to load the available models.
 3. Previously imported packs retain priority. Preview and apply the bundled update, or import the release JSON, to switch packs.
 
-All installers include engine 3 and 421 models: 33 text, 60 image and 328 video. Upgrades preserve keys, projects, historical tasks, download proxy settings, ComfyUI connections and imported packs. Existing tasks retain their original protocol snapshots.
+All installers include engine 3 and 436 models: 33 text, 60 image and 343 video. Upgrades preserve keys, projects, historical tasks, download proxy settings, ComfyUI connections and imported packs. Existing tasks retain their original protocol snapshots.
+
+Starting with v2.6.4, the sidebar update button checks, downloads and installs custom releases. Older builds disabled the updater, so install this bootstrap version manually once. Later updates save current work before installation and support resumable downloads and replacement rollback.
 
 ## Custom features
 
@@ -27,7 +29,7 @@ All installers include engine 3 and 421 models: 33 text, 60 image and 328 video.
 - Temporary reference-media uploads for adapted protocols, original-task queries and result recovery without submitting generation again.
 - Optional result-download proxy, speed testing, model search and direct ComfyUI fixes.
 - Upstream v2.6.3 Agent and canvas improvements, task effect outbox and video downloads streamed to disk.
-- Upstream BeefTV login, balance, top-up, account connection and automatic account recovery remain removed. Upstream auto-updates stay disabled; download subsequent custom builds here.
+- Upstream BeefTV login, balance, top-up, account connection and automatic account recovery remain removed. Online updates use only this repository, independent signatures and verified downloads.
 
 The Windows installer is unsigned. Mac apps are ad hoc signed without Apple Developer ID signing or notarization; first launch may require approval in Privacy & Security. Public installers, packs and source archives contain no user API keys, workspace databases or personal proxy settings. Model services bill users according to their own terms.
 
