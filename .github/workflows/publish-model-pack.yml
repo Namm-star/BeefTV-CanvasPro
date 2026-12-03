@@ -63,7 +63,7 @@ jobs:
           assert old['version']!=new['document_version'] or old['sha256']==digest, 'A published version cannot be reused with different JSON bytes'
           subprocess.run(['gh','release','download','v2.6.5','--repo',repo,'--pattern','BeefTV-CanvasPro-v2.6.5-20261203-source.tar.gz','--dir','candidate'],check=True)
           source=pathlib.Path('candidate/BeefTV-CanvasPro-v2.6.5-20261203-source.tar.gz')
-          assert hashlib.sha256(source.read_bytes()).hexdigest()=='91fb0e2b375700f93df1a8c97c8171267784bd8aba445683a403d881c2ebdd5d'
+          assert hashlib.sha256(source.read_bytes()).hexdigest()=='554798b45a05037a898fb0aaf8c4eb75de756a4147509ac71a9f7630796d3488'
           with tarfile.open(source) as t:t.extractall('validator',filter='data')
           with open(os.environ['GITHUB_ENV'],'a') as f:
            f.write('PACK_FILE='+str(pathlib.Path('candidate',name).resolve())+'\n')
