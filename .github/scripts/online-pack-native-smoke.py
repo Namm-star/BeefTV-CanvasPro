@@ -1,4 +1,4 @@
-import argparse,hashlib,json,os,pathlib,secrets,socket,subprocess,tempfile,time,urllib.request
+import argparse,hashlib,json,os,pathlib,secrets,socket,subprocess,tempfile,time,urllib.request,urllib.error
 
 p=argparse.ArgumentParser();p.add_argument('--executable',required=True,type=pathlib.Path);p.add_argument('--pack',required=True,type=pathlib.Path);p.add_argument('--report',required=True,type=pathlib.Path);a=p.parse_args()
 canonical=a.pack.read_bytes();digest=hashlib.sha256(canonical).hexdigest()
@@ -14,8 +14,12 @@ with tempfile.TemporaryDirectory(prefix='beeftv-online-catalog-') as temporary:
  opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
  def request(path,body=None):
   req=urllib.request.Request(f'http://127.0.0.1:{port}/api/'+path,data=None if body is None else json.dumps(body).encode(),headers={'X-Desktop-Token':token,'X-Beeftv-UI-Bootstrap':ui_token,'Origin':'wails://wails','Content-Type':'application/json'})
-  with opener.open(req,timeout=110) as r:
-   result=json.load(r);assert result['code']==0,result;return result['data']
+  try:
+   with opener.open(req,timeout=110) as r:
+    result=json.load(r);assert result['code']==0,result;return result['data']
+  except urllib.error.HTTPError as error:
+   reason=error.read().decode(errors='replace');error.close()
+   raise RuntimeError(f'HTTP {error.code}: {reason}') from None
  with (data/'native.log').open('w') as log:
   proc=subprocess.Popen([str(a.executable.resolve()),'--harness-runtime','--data-dir',str(data)],env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log)
   try:
