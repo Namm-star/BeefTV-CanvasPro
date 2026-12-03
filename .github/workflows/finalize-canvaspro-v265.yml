@@ -20,18 +20,18 @@ jobs:
       - name: Wait for both native qualification workflows
         run: |
           set -euo pipefail
-          for run in 47079661981 47080658927; do
+          for run in 47082322417 47084608412; do
             gh run watch "$run" --repo "$GITHUB_REPOSITORY" --exit-status --interval 30
           done
       - name: Fetch all qualified build outputs and immutable source
         run: |
           set -euo pipefail
           mkdir dist source artifacts
-          gh run download 47079661981 --repo "$GITHUB_REPOSITORY" --name canvaspro-darwin-arm64 --dir artifacts/arm
-          gh run download 47079661981 --repo "$GITHUB_REPOSITORY" --name canvaspro-darwin-amd64 --dir artifacts/intel
-          gh run download 47080658927 --repo "$GITHUB_REPOSITORY" --name canvaspro-windows-verification --dir artifacts/windows
+          gh run download 47082322417 --repo "$GITHUB_REPOSITORY" --name canvaspro-darwin-arm64 --dir artifacts/arm
+          gh run download 47082322417 --repo "$GITHUB_REPOSITORY" --name canvaspro-darwin-amd64 --dir artifacts/intel
+          gh run download 47084608412 --repo "$GITHUB_REPOSITORY" --name canvaspro-windows-verification --dir artifacts/windows
           gh release download v2.6.5 --repo "$GITHUB_REPOSITORY" --pattern BeefTV-v2.6.5-windows-amd64.zip --pattern BeefTV-CanvasPro-v2.6.5-windows-amd64-20261203-payload.json --pattern BeefTV-v2.6.5-ffmpeg-wasm-sources.tar.gz --pattern BeefTV-CanvasPro-v2.6.5-20261203-source.tar.gz --dir dist
-          echo '91fb0e2b375700f93df1a8c97c8171267784bd8aba445683a403d881c2ebdd5d  dist/BeefTV-CanvasPro-v2.6.5-20261203-source.tar.gz' | sha256sum -c -
+          echo '554798b45a05037a898fb0aaf8c4eb75de756a4147509ac71a9f7630796d3488  dist/BeefTV-CanvasPro-v2.6.5-20261203-source.tar.gz' | sha256sum -c -
           tar -xzf dist/BeefTV-CanvasPro-v2.6.5-20261203-source.tar.gz -C source
       - name: Verify every update archive and upload qualified Mac assets to draft
         run: python .github/scripts/promote-canvaspro-v265.py

@@ -5,12 +5,12 @@ root=Path.cwd()
 dist=root/'dist';dist.mkdir(exist_ok=True)
 repo=os.environ['GITHUB_REPOSITORY']
 tag='v2.6.5'
-commit='128ea185737a954c1abf2f4b7019736f6f3bbb37'
+commit='3e732fb416f5b5f8417e8fc36189b8d8acbd3f90'
 pack_sha='7ea5f151cddd6ffc3a05d68eab0654d40a0d6c63c558f8b23eb83c4a4c386cc8'
 def sha(path):
     with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def api(path):return json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/{path}']))
-checks=[(47079661981,'324f36a930f58b925d19fd27f319b31fc4666610'),(47080658927,'9aaf0236c3873aa84044ca7518dcb0a5f6eccbe0')]
+checks=[(47082322417,'b2720ee532810032ce02e39b786f332196ce6cfd'),(47084608412,'dd498b650c7817a1c5370940dc58bdf92361813c')]
 for run_id,workflow_commit in checks:
     run=api(f'actions/runs/{run_id}')
     assert run['conclusion']=='success' and run['head_sha']==workflow_commit,run_id
@@ -30,9 +30,9 @@ for platform in ['darwin-arm64','darwin-amd64']:
 source=root/'source'
 assert json.loads((source/'release-source.json').read_text())['sourceCommit']==commit
 windows=assets['BeefTV-CanvasPro-v2.6.5-windows-amd64-20261203-setup.exe']
-assert windows['digest']=='sha256:94109d046a20b88dad9d9b39888ec9774957007675cadb3983d54c5cd82ae6d5'
-assert assets['BeefTV-v2.6.5-windows-amd64.zip']['digest']=='sha256:ac245ad84beecee6b4496f7a60980139efb829774b10fa4ae7952c616b33f35b'
-assert assets['BeefTV-CanvasPro-v2.6.5-windows-amd64-20261203-payload.json']['digest']=='sha256:67e3b6a56cae57886d1c28c026b49b69c8b51914107f068cc5935081e38c3cac'
+assert windows['digest']=='sha256:becac0a0b2f4d89416ccef1d38ae391771930d002e77ab4d2aa03ab9b22b7975'
+assert assets['BeefTV-v2.6.5-windows-amd64.zip']['digest']=='sha256:f02a307f8e355f45639eb95dc1febf8c5a03b884a6d298473ec4704a83808b14'
+assert assets['BeefTV-CanvasPro-v2.6.5-windows-amd64-20261203-payload.json']['digest']=='sha256:0e957e6f22d57edc4ff8120343f49fcaebadb9c4a759dd12e8d0ffdd3a115536'
 platforms=[]
 for platform in ['windows-amd64','darwin-arm64','darwin-amd64']:
     archive=dist/f'BeefTV-{tag}-{platform}.zip'
@@ -70,7 +70,7 @@ for platform in ['windows-amd64','darwin-arm64','darwin-amd64']:
         assert installer_smoke['version']==tag and installer_smoke['sourceCommit']==commit
         assert installer_smoke['installerSHA256']==windows['digest'][7:] and installer_smoke['nativeInstallerLifecyclePassed'] and installer_smoke['payloadVerified']
     platforms.append(detail)
-report={'version':tag,'sourceCommit':commit,'upstreamStable':'v2.6.3','sourceArchiveSHA256':'91fb0e2b375700f93df1a8c97c8171267784bd8aba445683a403d881c2ebdd5d','modelPack':'20261201-suanli-v1-pack1','models':{'total':436,'text':33,'image':60,'video':343},'engineVersion':3,'documentExamples':1359,'paidGenerationRequests':0,'validationWorkflows':[f'https://github.com/{repo}/actions/runs/{r}' for r,_ in checks],'platforms':platforms,'limits':['Windows unsigned; macOS ad hoc signed and not notarized','Focused native checks passed; this report does not claim the broad Windows Go suite is wholly green']}
+report={'version':tag,'sourceCommit':commit,'upstreamStable':'v2.6.3','sourceArchiveSHA256':'554798b45a05037a898fb0aaf8c4eb75de756a4147509ac71a9f7630796d3488','modelPack':'20261201-suanli-v1-pack1','models':{'total':436,'text':33,'image':60,'video':343},'engineVersion':3,'documentExamples':1359,'paidGenerationRequests':0,'validationWorkflows':[f'https://github.com/{repo}/actions/runs/{r}' for r,_ in checks],'platforms':platforms,'limits':['Windows unsigned; macOS ad hoc signed and not notarized','Focused native checks passed; this report does not claim the broad Windows Go suite is wholly green']}
 (dist/'build-verification.json').write_text(json.dumps(report,indent=2)+'\n')
 uploads=[p for p in sorted(dist.iterdir()) if p.suffix=='.dmg' or p.name.endswith('.zip') and 'darwin' in p.name or 'ffmpeg-darwin-' in p.name and p.name.endswith('.tar.gz') or p.name=='build-verification.json']
 subprocess.run(['gh','release','upload',tag,'--repo',repo,*map(str,uploads)],check=True)
