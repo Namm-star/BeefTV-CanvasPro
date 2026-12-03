@@ -13,12 +13,13 @@ with tempfile.TemporaryDirectory(prefix='beeftv-online-catalog-') as temporary:
  env.pop('CANVAS_BACKEND_DATA_DIR',None)
  opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
  def request(path,body=None):
-  req=urllib.request.Request(f'http://127.0.0.1:{port}/api/'+path,data=None if body is None else json.dumps(body).encode(),headers={'X-Desktop-Token':token,'Content-Type':'application/json'})
+  req=urllib.request.Request(f'http://127.0.0.1:{port}/api/'+path,data=None if body is None else json.dumps(body).encode(),headers={'X-Desktop-Token':token,'X-Beeftv-UI-Bootstrap':ui_token,'Origin':'wails://wails','Content-Type':'application/json'})
   with opener.open(req,timeout=110) as r:
    result=json.load(r);assert result['code']==0,result;return result['data']
  with (data/'native.log').open('w') as log:
-  proc=subprocess.Popen([str(a.executable.resolve()),'--harness-runtime','--data-dir',str(data)],env=env,stdout=log,stderr=log)
+  proc=subprocess.Popen([str(a.executable.resolve()),'--harness-runtime','--data-dir',str(data)],env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log)
   try:
+   runtime=json.loads(proc.stdout.readline());token=runtime['launchToken'];ui_token=runtime['uiBootstrapToken']
    deadline=time.monotonic()+90
    while time.monotonic()<deadline:
     assert proc.poll() is None,'Native process exited'
@@ -39,6 +40,11 @@ with tempfile.TemporaryDirectory(prefix='beeftv-online-catalog-') as temporary:
    a.report.parent.mkdir(parents=True,exist_ok=True)
    a.report.write_text(json.dumps({'onlineVersion':applied['version'],'models':applied['models'],'digest':digest,'readOnlyPreview':True,'exactSignedBytesApplied':True,'noRepeatedUpdate':True,'credentialPreserved':True,'paidRequests':0},indent=2)+'\n')
    print('PASS: real native online preview, signature verification, raw apply, recheck and credential preservation')
+  except BaseException:
+   log.flush()
+   a.report.with_suffix('.log').write_text((data/'native.log').read_text(errors='replace'))
+   print('Native process status:',proc.poll())
+   raise
   finally:
    proc.terminate()
    try:proc.wait(timeout=15)
