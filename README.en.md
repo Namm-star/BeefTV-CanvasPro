@@ -9,7 +9,7 @@ An independently maintained CanvasPro build based on [BeefTV v2.6.3 stable](http
 | Windows x64 | [Windows installer](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.5/BeefTV-CanvasPro-v2.6.5-windows-amd64-20261203-setup.exe) |
 | macOS Apple silicon | [Apple silicon DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.5/BeefTV-CanvasPro-v2.6.5-darwin-arm64-20261203.dmg) |
 | macOS Intel | [Intel DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.5/BeefTV-CanvasPro-v2.6.5-darwin-amd64-20261203.dmg) |
-| Model pack, 436 models | [Complete JSON](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.5/20261201-suanli-v1-pack1.json) |
+| Online model pack, 452 models | [Complete JSON](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261203-suanli-draft-v1-pack1/20261203-suanli-draft-v1-pack1.json) |
 
 See the [release page](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.6.5) for all files, SHA256 checksums and verification details.
 
@@ -45,6 +45,8 @@ Upstream [LICENSE](LICENSE), [NOTICE](NOTICE) and [third-party notices](THIRD_PA
 Only complete desktop releases containing all three platform update ZIPs and the signed `desktop-update.json` may be marked latest. Model-pack-only releases must not become latest, or desktop update checks will lose their feed. Use the “Sign CanvasPro desktop update” Actions workflow; its private key stays in a repository Secret and is never bundled with the app or source archive.
 
 ## Online model configuration updates
+
+The current online pack is `20261203-suanli-draft-v1-pack1`: 452 models (34 text, 60 image, 358 video). Update the installer's bundled catalog through the following workflow.
 
 Starting with v2.6.5, choose Model Configuration → Model Pack → Check Online Updates, review added, removed and changed models, then apply the update. Checking never changes the active configuration. Applying preserves your API key and requires no restart; running tasks keep their frozen protocol snapshots. Rollback and manual JSON import remain available.
 

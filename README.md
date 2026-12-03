@@ -9,7 +9,7 @@
 | Windows x64 | [Windows 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.5/BeefTV-CanvasPro-v2.6.5-windows-amd64-20261203-setup.exe) |
 | macOS Apple 芯片 | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.5/BeefTV-CanvasPro-v2.6.5-darwin-arm64-20261203.dmg) |
 | macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.5/BeefTV-CanvasPro-v2.6.5-darwin-amd64-20261203.dmg) |
-| 436 款模型配置 | [完整 JSON 配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.5/20261201-suanli-v1-pack1.json) |
+| 452 款在线模型配置 | [完整 JSON 配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261203-suanli-draft-v1-pack1/20261203-suanli-draft-v1-pack1.json) |
 
 完整文件、SHA256 校验和与验收说明见 [发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.6.5)。
 
@@ -45,6 +45,8 @@ Windows 安装包未做代码签名。macOS 包使用 ad hoc 签名，未做 App
 只有包含三个平台更新 ZIP 和签名清单 `desktop-update.json` 的完整桌面版本才能标记为 latest。单独发布模型配置包时不要标记 latest，以免中断程序的更新检查。签名流程位于 Actions 的 “Sign CanvasPro desktop update”，私钥保留在仓库 Secret 中，不进入应用或源码包。
 
 ## 在线模型配置更新
+
+当前在线包为 `20261203-suanli-draft-v1-pack1`，共 452 款（文字 34、图片 60、视频 358）。安装包内置目录可通过下列入口更新到此版本。
 
 从 v2.6.5 起，在「模型配置 → 模型配置包」点击「在线检查更新」，查看新增、移除和变更的模型，再点击「应用更新」。检查不会自动修改配置；应用后沿用当前 API Key，无需重启，运行中的任务继续使用原协议快照。需要时可回退上一版，手动导入仍然可用。
 
