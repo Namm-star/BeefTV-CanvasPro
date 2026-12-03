@@ -1,0 +1,94 @@
+name: Publish signed model configuration
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Published release containing the immutable JSON asset
+        required: true
+      asset_name:
+        description: Full model pack JSON asset name
+        required: true
+      sha256:
+        description: Reviewed SHA-256 of the JSON asset
+        required: true
+      notes:
+        description: Short description shown in the update preview
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: signed-model-pack-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.0'
+      - name: Download reviewed inputs and pinned validator
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACK_TAG: ${{ inputs.release_tag }}
+          PACK_ASSET: ${{ inputs.asset_name }}
+          PACK_SHA: ${{ inputs.sha256 }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json,os,pathlib,re,subprocess,tarfile
+          tag,name,digest=(os.environ[x] for x in ['PACK_TAG','PACK_ASSET','PACK_SHA'])
+          assert re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,127}',tag), 'Invalid release tag'
+          assert re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,180}\.json',name), 'Invalid JSON asset name'
+          assert re.fullmatch(r'[0-9a-f]{64}',digest), 'Invalid reviewed SHA-256'
+          repo=os.environ['GITHUB_REPOSITORY']
+          release=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/releases/tags/{tag}']))
+          assert not release['draft'], 'Publish the immutable JSON release first; do not mark it desktop latest'
+          asset=next(x for x in release['assets'] if x['name']==name)
+          assert asset['state']=='uploaded' and asset['digest']=='sha256:'+digest and asset['size']<=8*1024*1024
+          pathlib.Path('candidate').mkdir()
+          subprocess.run(['gh','release','download',tag,'--repo',repo,'--pattern',name,'--dir','candidate'],check=True)
+          raw=pathlib.Path('candidate',name).read_bytes();assert hashlib.sha256(raw).hexdigest()==digest
+          current=json.loads(pathlib.Path('model-packs/latest.json').read_text())
+          import base64
+          old=json.loads(base64.b64decode(current['payload']))
+          new=json.loads(raw)
+          assert old['version']!=new['document_version'] or old['sha256']==digest, 'A published version cannot be reused with different JSON bytes'
+          subprocess.run(['gh','release','download','v2.6.5','--repo',repo,'--pattern','BeefTV-CanvasPro-v2.6.5-20261203-source.tar.gz','--dir','candidate'],check=True)
+          source=pathlib.Path('candidate/BeefTV-CanvasPro-v2.6.5-20261203-source.tar.gz')
+          assert hashlib.sha256(source.read_bytes()).hexdigest()=='91fb0e2b375700f93df1a8c97c8171267784bd8aba445683a403d881c2ebdd5d'
+          with tarfile.open(source) as t:t.extractall('validator',filter='data')
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+           f.write('PACK_FILE='+str(pathlib.Path('candidate',name).resolve())+'\n')
+           f.write(f'PACK_URL=https://github.com/{repo}/releases/download/{tag}/{name}\n')
+           f.write('PACK_UNCHANGED='+str(old['sha256']==digest).lower()+'\n')
+          PY
+      - name: Validate and sign with established distribution key
+        env:
+          BEEFTV_UPDATER_PRIVATE_KEY: ${{ secrets.BEEFTV_UPDATER_PRIVATE_KEY }}
+          PACK_NOTES: ${{ inputs.notes }}
+        working-directory: validator/backend
+        run: |
+          set -euo pipefail
+          go run ./cmd/update-release sign-model-pack --config ../desktop-updater.json --pack "$PACK_FILE" --url "$PACK_URL" --notes "$PACK_NOTES" --output "$GITHUB_WORKSPACE/candidate/latest.json"
+      - name: Atomically publish the verified configuration channel
+        run: |
+          set -euo pipefail
+          if [ "$PACK_UNCHANGED" = true ]; then
+            echo 'The reviewed JSON is already available from the online channel.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          cp candidate/latest.json model-packs/latest.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add model-packs/latest.json
+          git commit -m 'chore(model-pack): 在线配置 - 发布已校验的模型配置'
+          git push origin HEAD:main
+          echo 'Published model configuration. Clients preview changes before applying them.' >> "$GITHUB_STEP_SUMMARY"
