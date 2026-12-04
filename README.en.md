@@ -6,12 +6,12 @@ An independently maintained CanvasPro build based on [BeefTV v2.6.3 stable](http
 
 | Platform or file | Download |
 | --- | --- |
-| Windows x64 | [Windows installer](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.5/BeefTV-CanvasPro-v2.6.5-windows-amd64-20261203-setup.exe) |
-| macOS Apple silicon | [Apple silicon DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.5/BeefTV-CanvasPro-v2.6.5-darwin-arm64-20261203.dmg) |
-| macOS Intel | [Intel DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.5/BeefTV-CanvasPro-v2.6.5-darwin-amd64-20261203.dmg) |
+| Windows x64 | [Windows installer](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.6/BeefTV-CanvasPro-v2.6.6-windows-amd64-20261204-setup.exe) |
+| macOS Apple silicon | [Apple silicon DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.6/BeefTV-CanvasPro-v2.6.6-darwin-arm64-20261204.dmg) |
+| macOS Intel | [Intel DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.6/BeefTV-CanvasPro-v2.6.6-darwin-amd64-20261204.dmg) |
 | Online model pack, 452 models | [Complete JSON](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261203-suanli-draft-v1-pack1/20261203-suanli-draft-v1-pack1.json) |
 
-See the [release page](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.6.5) for all files, SHA256 checksums and verification details.
+See the [release page](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.6.6) for all files, SHA256 checksums and verification details.
 
 ## Install and upgrade
 
@@ -19,7 +19,7 @@ See the [release page](https://github.com/Namm-star/BeefTV-CanvasPro/releases/ta
 2. Enter your own CanvasPro API key in Model Settings to load the available models.
 3. Existing imported packs remain active. Use Check Online Updates, review the differences and apply. Bundled updates and manual JSON import remain available.
 
-All installers include engine 3 and 436 models: 33 text, 60 image and 343 video. Upgrades preserve keys, projects, historical tasks, download proxy settings, ComfyUI connections and imported packs. Existing tasks retain their original protocol snapshots.
+All installers include engine 3 and 452 models: 34 text, 60 image and 358 video. Upgrades preserve keys, projects, historical tasks, download proxy settings, ComfyUI connections and imported packs. Existing tasks retain their original protocol snapshots.
 
 Starting with v2.6.4, the sidebar update button checks, downloads and installs custom releases. Older builds disabled the updater, so install this bootstrap version manually once. Later updates save current work before installation and support resumable downloads and replacement rollback.
 
@@ -50,6 +50,12 @@ The current online pack is `20261203-suanli-draft-v1-pack1`: 452 models (34 text
 
 Starting with v2.6.5, choose Model Configuration → Model Pack → Check Online Updates, review added, removed and changed models, then apply the update. Checking never changes the active configuration. Applying preserves your API key and requires no restart; running tasks keep their frozen protocol snapshots. Rollback and manual JSON import remain available.
 
-Application and model updates have independent channels. Users on v2.6.4 can first upgrade the application to v2.6.5 from the lower-left update button. Routine model and protocol parameter updates then need only a model pack. A pack requiring a newer execution engine asks for an application upgrade.
+Application and model updates have independent channels. Users on v2.6.4 can first upgrade the application to v2.6.6 from the lower-left update button. Routine model and protocol parameter updates then need only a model pack. A pack requiring a newer execution engine asks for an application upgrade.
 
 Maintainers upload the full JSON as an immutable release asset, then run [Publish signed model configuration](https://github.com/Namm-star/BeefTV-CanvasPro/actions/workflows/publish-model-pack.yml) with its release tag, JSON filename, reviewed SHA-256 and short notes. The workflow uses a pinned validator and the existing signing identity, and atomically updates `model-packs/latest.json`. A published version cannot be reused with different content. Model-only releases must not become the desktop latest release.
+
+## v2.6.6 submission status fix
+
+Requests confirmed as unsent can be regenerated. Tasks with a provider ID or valid recovery record retain result retrieval. When neither a task ID nor a recovery path is available, automatic retrieval stops and users are asked to check their provider records. A new generation requires confirmation that another charge may occur. Canvas nodes, inspectors, task status and creation messages now share the same conclusion.
+
+This release bundles the published 452-model pack and retains independent online model updates. Upgrades preserve projects, API keys, download proxies, ComfyUI connections and imported packs.
