@@ -2,7 +2,13 @@
 
 [中文](README.md)
 
+[**Download installers and model pack**](#downloads)
+
 An independently maintained CanvasPro build based on [BeefTV v2.6.3 stable](https://github.com/glanderness/BeefTV/releases/tag/v2.6.3). This is not an official upstream distribution.
+
+<a id="downloads"></a>
+
+## Downloads by platform
 
 | Platform or file | Download |
 | --- | --- |

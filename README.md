@@ -2,7 +2,13 @@
 
 [English](README.en.md)
 
+[**下载安装包与配置文件**](#downloads)
+
 基于 [BeefTV v2.6.3 稳定版](https://github.com/glanderness/BeefTV/releases/tag/v2.6.3) 的 CanvasPro 定制版。本仓库由独立维护者发布，不代表上游官方发行。
+
+<a id="downloads"></a>
+
+## 分平台下载
 
 | 系统或文件 | 下载 |
 | --- | --- |
