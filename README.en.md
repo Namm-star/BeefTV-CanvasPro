@@ -15,7 +15,7 @@ An independently maintained CanvasPro build based on [BeefTV v2.6.3 stable](http
 | Windows x64 | [Windows installer](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.6/BeefTV-CanvasPro-v2.6.6-windows-amd64-20261204-setup.exe) |
 | macOS Apple silicon | [Apple silicon DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.6/BeefTV-CanvasPro-v2.6.6-darwin-arm64-20261204.dmg) |
 | macOS Intel | [Intel DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.6/BeefTV-CanvasPro-v2.6.6-darwin-amd64-20261204.dmg) |
-| Online model pack, 461 models | [Complete JSON](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261206-suanli-v3-pack1/20261206-suanli-v3-pack1.json) |
+| Online model pack, 484 models | [Complete JSON](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261207-suanli-v1-pack1/20261207-suanli-v1-pack1.json) |
 
 See the [release page](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.6.6) for all files, SHA256 checksums and verification details.
 
@@ -52,7 +52,7 @@ Only complete desktop releases containing all three platform update ZIPs and the
 
 ## Online model configuration updates
 
-The current online pack is `20261206-suanli-v3-pack1`: 461 models (34 text, 60 image, 367 video). Update the installer's bundled catalog through the following workflow.
+The current online pack is `20261207-suanli-v1-pack1`: 484 models (34 text, 60 image, 390 video). Update the installer's bundled catalog through the following workflow.
 
 Starting with v2.6.5, choose Model Configuration → Model Pack → Check Online Updates, review added, removed and changed models, then apply the update. Checking never changes the active configuration. Applying preserves your API key and requires no restart; running tasks keep their frozen protocol snapshots. Rollback and manual JSON import remain available.
 
