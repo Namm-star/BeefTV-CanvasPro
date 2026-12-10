@@ -12,20 +12,20 @@ An independently maintained CanvasPro build based on [BeefTV v2.6.3 stable](http
 
 | Platform or file | Download |
 | --- | --- |
-| Windows x64 | [Windows installer](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.7/BeefTV-CanvasPro-v2.6.7-windows-amd64-20261210-setup.exe) |
-| macOS Apple silicon | [Apple silicon DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.7/BeefTV-CanvasPro-v2.6.7-darwin-arm64-20261210.dmg) |
-| macOS Intel | [Intel DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.7/BeefTV-CanvasPro-v2.6.7-darwin-amd64-20261210.dmg) |
-| Online model pack, 522 models | [Complete JSON](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261210-aistars-phase3-v1-pack1/20261210-aistars-phase3-v1-pack1.json) |
+| Windows x64 | [Windows installer](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.8/BeefTV-CanvasPro-v2.6.8-windows-amd64-20261210-setup.exe) |
+| macOS Apple silicon | [Apple silicon DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.8/BeefTV-CanvasPro-v2.6.8-darwin-arm64-20261210.dmg) |
+| macOS Intel | [Intel DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.8/BeefTV-CanvasPro-v2.6.8-darwin-amd64-20261210.dmg) |
+| Bundled model pack, 523 models | [Complete JSON](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.8/20261210-kr-nano3-v1-pack1.json) |
 
-See the [release page](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.6.7) for all files, SHA256 checksums and verification details.
+See the [release page](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.6.8) for all files, SHA256 checksums and verification details.
 
 ## Install and upgrade
 
 1. Save your canvas and exit the previous app. Run the Windows installer, or open the DMG for your Mac and drag BeefTV into Applications.
 2. Enter your own CanvasPro API key in Model Settings to load the available models.
-3. Existing imported packs remain active. Use Check Online Updates, review the differences and apply. Bundled updates and manual JSON import remain available.
+3. Existing imported packs remain active. To enable the newly bundled models, preview and apply the bundled catalog update in Model Settings, or import this release's JSON. Check Online Updates maintains the separate online catalog.
 
-All installers include engine 3 and 522 models: 34 text, 61 image and 427 video. Upgrades preserve keys, projects, historical tasks, download proxy settings, ComfyUI connections and imported packs. Existing tasks retain their original protocol snapshots.
+All installers include engine 3 and 523 models: 34 text, 62 image and 427 video. Upgrades preserve keys, projects, historical tasks, download proxy settings, ComfyUI connections and imported packs. Existing tasks retain their original protocol snapshots.
 
 Starting with v2.6.4, the sidebar update button checks, downloads and installs custom releases. Older builds disabled the updater, so install this bootstrap version manually once. Later updates save current work before installation and support resumable downloads and replacement rollback.
 
@@ -52,13 +52,17 @@ Only complete desktop releases containing all three platform update ZIPs and the
 
 ## Online model configuration updates
 
-The current online pack is `20261210-aistars-phase3-v1-pack1`: 522 models (34 text, 61 image, 427 video). Update the installer's bundled catalog through the following workflow.
+The current online pack is `20261210-aistars-phase3-v1-pack1`: 522 models (34 text, 61 image, 427 video). The new T香蕉3 model is included in the 523-model bundled catalog. Upgrade the application, then preview the bundled catalog update or import the JSON linked on this page.
 
 Starting with v2.6.5, choose Model Configuration → Model Pack → Check Online Updates, review added, removed and changed models, then apply the update. Checking never changes the active configuration. Applying preserves your API key and requires no restart; running tasks keep their frozen protocol snapshots. Rollback and manual JSON import remain available.
 
-Application and model updates have independent channels. Users on v2.6.4 can first upgrade the application to v2.6.6 from the lower-left update button. Routine model and protocol parameter updates then need only a model pack. A pack requiring a newer execution engine asks for an application upgrade.
+Application and model updates have independent channels. Users on v2.6.4 can first upgrade the application to v2.6.8 from the lower-left update button. Routine model and protocol parameter updates then need only a model pack. A pack requiring a newer execution engine asks for an application upgrade.
 
 Maintainers upload the full JSON as an immutable release asset, then run [Publish signed model configuration](https://github.com/Namm-star/BeefTV-CanvasPro/actions/workflows/publish-model-pack.yml) with its release tag, JSON filename, reviewed SHA-256 and short notes. The workflow uses a pinned validator and the existing signing identity, and atomically updates `model-packs/latest.json`. A published version cannot be reused with different content. Model-only releases must not become the desktop latest release.
+
+## v2.6.8 multiple image results per task
+
+All images returned by one task are saved and shown as separate canvas nodes, preserving JPEG bytes and PNG transparency. Interrupted downloads resume the original task without downloading saved results again. Installers bundle 523 models including `T香蕉3`. After upgrading, existing workspaces can preview and apply the bundled catalog in model settings.
 
 ## v2.6.7 reference upload fix
 
