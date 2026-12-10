@@ -12,12 +12,12 @@
 
 | 系统或文件 | 下载 |
 | --- | --- |
-| Windows x64 | [Windows 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.6/BeefTV-CanvasPro-v2.6.6-windows-amd64-20261204-setup.exe) |
-| macOS Apple 芯片 | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.6/BeefTV-CanvasPro-v2.6.6-darwin-arm64-20261204.dmg) |
-| macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.6/BeefTV-CanvasPro-v2.6.6-darwin-amd64-20261204.dmg) |
+| Windows x64 | [Windows 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.7/BeefTV-CanvasPro-v2.6.7-windows-amd64-20261210-setup.exe) |
+| macOS Apple 芯片 | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.7/BeefTV-CanvasPro-v2.6.7-darwin-arm64-20261210.dmg) |
+| macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.7/BeefTV-CanvasPro-v2.6.7-darwin-amd64-20261210.dmg) |
 | 522 款在线模型配置 | [完整 JSON 配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261210-aistars-phase3-v1-pack1/20261210-aistars-phase3-v1-pack1.json) |
 
-完整文件、SHA256 校验和与验收说明见 [发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.6.6)。
+完整文件、SHA256 校验和与验收说明见 [发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.6.7)。
 
 ## 安装与升级
 
@@ -25,7 +25,7 @@
 2. 在「模型配置」填写自己的 CanvasPro API Key，自动读取可用型号。
 3. 已导入的模型配置包继续优先使用。在「模型配置 → 模型配置包」点击「在线检查更新」，预览差异后应用；也可使用内置更新或导入发布页的 JSON。
 
-本版内置执行引擎 3 和 452 款模型：文字 34、图片 60、视频 358。升级保留已有 Key、项目、历史任务、下载代理、ComfyUI 设置和已导入的配置包；运行中的任务沿用原协议快照。
+本版内置执行引擎 3 和 522 款模型：文字 34、图片 61、视频 427。升级保留已有 Key、项目、历史任务、下载代理、ComfyUI 设置和已导入的配置包；运行中的任务沿用原协议快照。
 
 从 v2.6.4 起，左下角更新按钮可检查、下载并安装定制版更新。旧版曾关闭更新功能，需要先手动安装本版一次；以后无需重复下载安装包。安装前会保存当前工作，支持断点续传和安装失败回滚。
 
@@ -59,6 +59,10 @@ Windows 安装包未做代码签名。macOS 包使用 ad hoc 签名，未做 App
 程序更新与模型包更新使用独立通道。v2.6.4 用户可先从左下角更新程序到 v2.6.6，之后常规模型和协议参数调整只需更新模型包。需要新执行能力的配置包会提示先升级程序。
 
 维护者将完整 JSON 上传为本仓库不可变的 Release 附件，然后运行 Actions 的 [Publish signed model configuration](https://github.com/Namm-star/BeefTV-CanvasPro/actions/workflows/publish-model-pack.yml)，填写附件所在标签、JSON 文件名、已审核的 SHA-256 和更新说明。流程使用固定版本校验器和既有签名密钥，原子更新 `model-packs/latest.json`；相同版本不能替换为不同内容。独立模型包发布不能标为桌面 latest。
+
+## v2.6.7 参考图上传修复
+
+JPEG 参考图直接保留原始内容，上传时文件名与实际格式保持一致，无需手动转为 PNG。安装包内置最新 522 款模型配置与使用文档，保留在线更新、下载代理和 ComfyUI 设置。
 
 ## v2.6.6 提交状态修复
 
