@@ -1,0 +1,87 @@
+name: Verify prepared CanvasPro macOS installers
+on:
+  push:
+    branches: [build/canvaspro-macos-verify-v267-20261210]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+env:
+  SOURCE_COMMIT: 6a4db72594747d7a9dbf198bdfc08f969e7398d2
+  SOURCE_SHA256: e752a87d4ec0c0073b1a9b21f60052cf4f66f4963a8aff62f382095dfdb1783b
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  prepared:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Wait for both original native builds
+        run: gh run watch 48501115425 --repo "$GITHUB_REPOSITORY" --interval 30
+      - name: Require successful source tests, native builds, signatures and settings
+        run: python .github/scripts/verify-prepared-macos.py
+  native:
+    needs: prepared
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            platform: darwin-arm64
+          - os: macos-15-intel
+            platform: darwin-amd64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch pinned source and original native artifacts
+        run: |
+          set -euo pipefail
+          mkdir source artifacts payload
+          gh release download v2.6.7 --repo "$GITHUB_REPOSITORY" --pattern BeefTV-CanvasPro-v2.6.7-20261210-source.tar.gz --dir "$RUNNER_TEMP"
+          echo "$SOURCE_SHA256  $RUNNER_TEMP/BeefTV-CanvasPro-v2.6.7-20261210-source.tar.gz" | shasum -a 256 -c -
+          tar -xzf "$RUNNER_TEMP/BeefTV-CanvasPro-v2.6.7-20261210-source.tar.gz" -C source
+          gh run download 48501115425 --repo "$GITHUB_REPOSITORY" --name 'canvaspro-${{ matrix.platform }}' --dir artifacts
+          ditto -xk 'artifacts/BeefTV-v2.6.7-${{ matrix.platform }}.zip' payload
+          mkdir -p source/dist
+          cp artifacts/* source/dist/
+      - name: Verify signed archive and bundled model contract
+        run: |
+          set -euo pipefail
+          codesign --verify --deep --strict payload/BeefTV.app
+          python - <<'PY'
+          import hashlib,json,pathlib
+          pack=pathlib.Path('payload/BeefTV.app/Contents/Resources/agent-host/model-docs/CanvasPro-model-pack.json').read_bytes()
+          assert hashlib.sha256(pack).hexdigest()=='d8a5414ee3a012f2a889c244157e27a4c5375e940e649cdcaeab75f992a2db3c'
+          assert len(json.loads(pack)['models'])==522
+          PY
+      - name: Real signed online catalog preview, apply and recheck
+        run: python .github/scripts/online-pack-native-smoke.py --executable "$PWD/payload/BeefTV.app/Contents/MacOS/BeefTV" --pack "$PWD/source/model-packs/canvaspro-models.json" --report "$PWD/source/dist/online-pack-smoke-${{ matrix.platform }}.json"
+      - name: Test actual installer lifecycle and preserved user data
+        run: python source/scripts/smoke-desktop-installer.py --platform '${{ matrix.platform }}' --installer 'artifacts/BeefTV-v2.6.7-${{ matrix.platform }}.dmg' --payload "$PWD/payload/BeefTV.app"
+      - name: Name verified installer and calculate checksums
+        run: |
+          set -euo pipefail
+          mv 'source/dist/BeefTV-v2.6.7-${{ matrix.platform }}.dmg' 'source/dist/BeefTV-CanvasPro-v2.6.7-${{ matrix.platform }}-20261210.dmg'
+          (cd source/dist && shasum -a 256 *.dmg *.zip *ffmpeg-${{ matrix.platform }}-sources.tar.gz > SHA256SUMS-${{ matrix.platform }}.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: canvaspro-${{ matrix.platform }}
+          path: |
+            source/dist/*.dmg
+            source/dist/*.zip
+            source/dist/updater-status-*.json
+            source/dist/*ffmpeg-darwin-*-sources.tar.gz
+            source/dist/SHA256SUMS-*.txt
+            source/dist/*smoke*.json
+            source/dist/signature-*.txt
+            source/dist/gatekeeper-*.txt
+          if-no-files-found: warn
+          retention-days: 7
