@@ -66,9 +66,9 @@ jobs:
            entry=json.loads(subprocess.check_output(['git','show',f'{revision}:model-packs/latest.json']))
            published=json.loads(base64.b64decode(entry['payload']))
            assert published['version']!=new['document_version'] or published['sha256']==digest, 'A published version cannot be reused with different JSON bytes'
-          subprocess.run(['gh','release','download','v2.6.5','--repo',repo,'--pattern','BeefTV-CanvasPro-v2.6.5-20261203-source.tar.gz','--dir','candidate'],check=True)
-          source=pathlib.Path('candidate/BeefTV-CanvasPro-v2.6.5-20261203-source.tar.gz')
-          assert hashlib.sha256(source.read_bytes()).hexdigest()=='554798b45a05037a898fb0aaf8c4eb75de756a4147509ac71a9f7630796d3488'
+          subprocess.run(['gh','release','download','v2.6.9','--repo',repo,'--pattern','BeefTV-CanvasPro-v2.6.9-20261210-source.tar.gz','--dir','candidate'],check=True)
+          source=pathlib.Path('candidate/BeefTV-CanvasPro-v2.6.9-20261210-source.tar.gz')
+          assert hashlib.sha256(source.read_bytes()).hexdigest()=='4516f787ae3753baa090e4eaf9d8bebbc4f3e62cd49808fdc5e41941c7f19689'
           with tarfile.open(source) as t:t.extractall('validator',filter='data')
           with open(os.environ['GITHUB_ENV'],'a') as f:
            f.write('PACK_FILE='+str(pathlib.Path('candidate',name).resolve())+'\n')
