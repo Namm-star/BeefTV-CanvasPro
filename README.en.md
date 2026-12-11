@@ -15,7 +15,7 @@ An independently maintained CanvasPro build based on [BeefTV v2.6.3 stable](http
 | Windows x64 | [Windows installer](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.9/BeefTV-CanvasPro-v2.6.9-windows-amd64-20261210-setup.exe) |
 | macOS Apple silicon | [Apple silicon DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.9/BeefTV-CanvasPro-v2.6.9-darwin-arm64-20261210.dmg) |
 | macOS Intel | [Intel DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.9/BeefTV-CanvasPro-v2.6.9-darwin-amd64-20261210.dmg) |
-| Online model pack, 528 models | [Complete JSON](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261211-suanli-six-add-twenty-update-v1-pack1/20261211-suanli-six-add-twenty-update-v1-pack1.json) |
+| Online model pack, 517 models | [Complete JSON](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261211-suanli-afternoon-hot-v1-pack1/20261211-suanli-afternoon-hot-v1-pack1.json) |
 
 See the [release page](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.6.9) for all files, SHA256 checksums and verification details.
 
@@ -58,7 +58,7 @@ Only complete desktop releases containing all three platform update ZIPs and the
 
 ## Online model configuration updates
 
-The current online pack is `20261211-suanli-six-add-twenty-update-v1-pack1`: 528 models (34 text, 62 image, 432 video). It adds 6 video models, removes 1 retired ID and refreshes billing notes for 20 models, preserving T香蕉3 and original-task artifact retrieval. On v2.6.9, check, preview and apply the catalog update.
+The current online pack is `20261211-suanli-afternoon-hot-v1-pack1`: 517 models (34 text, 62 image, 421 video). It adds 2 video models, restores 1, removes 14 retired IDs and refreshes billing notes for 1 model, preserving T香蕉3 and original-task retrieval. On v2.6.9, check, preview and apply the catalog update.
 
 Starting with v2.6.5, choose Model Configuration → Model Pack → Check Online Updates, review added, removed and changed models, then apply the update. Checking never changes the active configuration. Applying preserves your API key and requires no restart; running tasks keep their frozen protocol snapshots. Rollback and manual JSON import remain available.
 
