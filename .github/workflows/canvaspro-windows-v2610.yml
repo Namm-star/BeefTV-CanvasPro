@@ -110,7 +110,7 @@ jobs:
           go run ./cmd/update-release package --platform windows-amd64 --input $env:WINDOWS_PAYLOAD_DIR --output ../dist/BeefTV-v2.6.10-windows-amd64.zip
           if ($LASTEXITCODE -ne 0) { throw 'Update package failed' }
           $actual = (Get-FileHash -LiteralPath ../dist/BeefTV-v2.6.10-windows-amd64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-          if ($actual -ne '402cbbcdad44c6f46e951e7c3227e48dcf4c235ca22a34518ae48598b3035d2e') { throw 'Verified installer payload produced a different update archive' }
+          if ($actual -ne 'b76b75d0e2da094b5f3f17299f14069006d2f6e7edc72d50125fd994255eb3c3') { throw 'Verified installer payload produced a different update archive' }
           gh release upload v2.6.10 --repo $env:GITHUB_REPOSITORY --clobber ../dist/BeefTV-v2.6.10-windows-amd64.zip
           if ($LASTEXITCODE -ne 0) { throw 'Update archive upload failed' }
       - uses: actions/upload-artifact@v4
