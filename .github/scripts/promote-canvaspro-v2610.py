@@ -10,7 +10,7 @@ pack_sha='71b19e15e72e2efbeb6a5ad8ad61f3ce4ac892d1bff138f2514422cf7dcd6687'
 def sha(path):
     with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def api(path):return json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/{path}'+('&' if '?' in path else '?')+'release_probe='+str(__import__('time').time_ns())]))
-checks=[(49056289801,'252787c02fc8f028aea5293c87469681c539104e'),(49056767980,'c740180210d480683318476300aedd37330d302f')]
+checks=[(49056289801,'252787c02fc8f028aea5293c87469681c539104e'),(49058017603,'d21f6501730f2d6d8a1e51a6a9df90d7eeb7b04f')]
 for run_id,workflow_commit in checks:
     run=api(f'actions/runs/{run_id}')
     assert run['conclusion']=='success' and run['head_sha']==workflow_commit,run_id
@@ -31,7 +31,7 @@ source=root/'source'
 assert json.loads((source/'release-source.json').read_text())['sourceCommit']==commit
 windows=assets['BeefTV-CanvasPro-v2.6.10-windows-amd64-20261213-setup.exe']
 assert windows['digest']=='sha256:26a010d502783cd7e70c420e75c8e6fee54f38b4ef740bde96f7e43cc3b269c8'
-assert assets['BeefTV-v2.6.10-windows-amd64.zip']['digest']=='sha256:402cbbcdad44c6f46e951e7c3227e48dcf4c235ca22a34518ae48598b3035d2e'
+assert assets['BeefTV-v2.6.10-windows-amd64.zip']['digest']=='sha256:b76b75d0e2da094b5f3f17299f14069006d2f6e7edc72d50125fd994255eb3c3'
 assert assets['BeefTV-CanvasPro-v2.6.10-windows-amd64-20261213-payload.json']['digest']=='sha256:bb9a79493cb1b993323b3e0adafa3021f5e5462c63571378c70d50e84334a888'
 platforms=[]
 for platform in ['windows-amd64','darwin-arm64','darwin-amd64']:

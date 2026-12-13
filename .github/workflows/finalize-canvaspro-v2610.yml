@@ -20,7 +20,7 @@ jobs:
       - name: Check successful native qualification workflows
         run: |
           set -euo pipefail
-          for run in 49056289801 49056767980; do
+          for run in 49056289801 49058017603; do
             gh run watch "$run" --repo "$GITHUB_REPOSITORY" --exit-status --interval 30
           done
       - name: Fetch qualified platform outputs and immutable source
@@ -29,7 +29,7 @@ jobs:
           mkdir dist source artifacts
           gh run download 49056289801 --repo "$GITHUB_REPOSITORY" --name canvaspro-darwin-arm64 --dir artifacts/arm
           gh run download 49056289801 --repo "$GITHUB_REPOSITORY" --name canvaspro-darwin-amd64 --dir artifacts/intel
-          gh run download 49056767980 --repo "$GITHUB_REPOSITORY" --name canvaspro-windows-verification --dir artifacts/windows
+          gh run download 49058017603 --repo "$GITHUB_REPOSITORY" --name canvaspro-windows-verification --dir artifacts/windows
           gh release download v2.6.10 --repo "$GITHUB_REPOSITORY" --pattern BeefTV-v2.6.10-windows-amd64.zip --pattern BeefTV-CanvasPro-v2.6.10-windows-amd64-20261213-payload.json --pattern BeefTV-v2.6.10-ffmpeg-wasm-sources.tar.gz --pattern BeefTV-CanvasPro-v2.6.10-20261213-source.tar.gz --dir dist
           echo 'b30ccae1142671d66c5f034353de9a5dd6dd3161fcf095980d3ecef426b14d65  dist/BeefTV-CanvasPro-v2.6.10-20261213-source.tar.gz' | sha256sum -c -
           tar -xzf dist/BeefTV-CanvasPro-v2.6.10-20261213-source.tar.gz -C source
