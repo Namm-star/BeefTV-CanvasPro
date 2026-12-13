@@ -1,0 +1,71 @@
+name: Verify published CanvasPro v2.6.11 channels
+on:
+  push:
+    branches: [build/verify-audio-pack-v2611-20261213]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  online:
+    name: Online channels ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows-amd64
+          - os: macos-15
+            platform: darwin-arm64
+          - os: macos-15-intel
+            platform: darwin-amd64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch published application, signed manifest and audio catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir download
+          gh release download v2.6.11 --repo "$GITHUB_REPOSITORY" --pattern 'BeefTV-v2.6.11-${{ matrix.platform }}.zip' --pattern desktop-update.json --pattern 20261213-voices-v1-pack1.json --dir download
+          python - <<'PY'
+          import base64,hashlib,json,pathlib
+          platform='${{ matrix.platform }}'
+          payload=json.loads(base64.b64decode(json.loads(pathlib.Path('download/desktop-update.json').read_text())['payload']))
+          assert payload['version']=='v2.6.11' and payload['commit']=='dada49643eb6c86df95249d7755f8bd1a8bb0f6e'
+          asset=pathlib.Path('download',f'BeefTV-v2.6.11-{platform}.zip')
+          assert hashlib.file_digest(asset.open('rb'),'sha256').hexdigest()==payload['platforms'][platform]['sha256']
+          pack=pathlib.Path('download/20261213-voices-v1-pack1.json')
+          assert hashlib.file_digest(pack.open('rb'),'sha256').hexdigest()=='03cadd0f1c31b5a04a67c738c42a4546832ccaa4bc4f4f3e464618bf50198709'
+          PY
+      - name: Extract native application
+        shell: bash
+        run: |
+          mkdir app
+          if [[ '${{ matrix.platform }}' == windows-* ]]; then
+            python -c 'import zipfile; zipfile.ZipFile("download/BeefTV-v2.6.11-windows-amd64.zip").extractall("app")'
+            echo 'NATIVE_EXE=app/BeefTV.exe' >> "$GITHUB_ENV"
+          else
+            ditto -xk 'download/BeefTV-v2.6.11-${{ matrix.platform }}.zip' app
+            codesign --verify --deep --strict app/BeefTV.app
+            echo 'NATIVE_EXE=app/BeefTV.app/Contents/MacOS/BeefTV' >> "$GITHUB_ENV"
+          fi
+      - name: Verify native signed online preview, apply and recheck
+        shell: bash
+        run: python .github/scripts/online-pack-native-smoke.py --executable "$NATIVE_EXE" --pack download/20261213-voices-v1-pack1.json --report 'report/online-pack-${{ matrix.platform }}.json'
+      - name: Verify published desktop update is current
+        shell: bash
+        run: |
+          "$NATIVE_EXE" --desktop-update-check --data-dir "$RUNNER_TEMP/updater-check" > 'report/updater-${{ matrix.platform }}.json'
+          python -c 'import json; s=json.load(open("report/updater-${{ matrix.platform }}.json")); assert s["status"]=="idle" and s["currentVersion"]=="v2.6.11" and s["latestVersion"]=="v2.6.11",s'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: online-channel-${{ matrix.platform }}
+          path: report/
+          retention-days: 7
