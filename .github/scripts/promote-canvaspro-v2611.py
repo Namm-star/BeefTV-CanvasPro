@@ -10,7 +10,7 @@ pack_sha='03cadd0f1c31b5a04a67c738c42a4546832ccaa4bc4f4f3e464618bf50198709'
 def sha(path):
     with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def api(path):return json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/{path}'+('&' if '?' in path else '?')+'release_probe='+str(__import__('time').time_ns())]))
-checks=[(49121394853,'62fe3950e6944b93affb0ac721b2a3cdb9d44bff'),(49121349776,'69eb6cb3c6747a5d59732547f9cf789072c9d4d7')]
+checks=[(49122082985,'db8989aa22e5f7aff6e902c5fc82934373ea85be'),(49121349776,'69eb6cb3c6747a5d59732547f9cf789072c9d4d7')]
 for run_id,workflow_commit in checks:
     run=api(f'actions/runs/{run_id}')
     assert run['conclusion']=='success' and run['head_sha']==workflow_commit,run_id
