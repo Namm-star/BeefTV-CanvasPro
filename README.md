@@ -4,7 +4,7 @@
 
 [**下载安装包与配置文件**](#downloads)
 
-基于 [BeefTV v2.6.3 稳定版](https://github.com/glanderness/BeefTV/releases/tag/v2.6.3) 的 CanvasPro 定制版，由独立维护者发布。
+基于 [BeefTV v2.10.0 稳定版](https://github.com/glanderness/BeefTV/releases/tag/v2.10.0) 的 CanvasPro 定制版，由独立维护者发布。
 
 <a id="downloads"></a>
 
@@ -12,30 +12,31 @@
 
 | 系统或文件 | 下载 |
 | --- | --- |
-| Windows x64 | [Windows 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.11/BeefTV-CanvasPro-v2.6.11-windows-amd64-20261213-setup.exe) |
-| macOS Apple 芯片 | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.11/BeefTV-CanvasPro-v2.6.11-darwin-arm64-20261213.dmg) |
-| macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.11/BeefTV-CanvasPro-v2.6.11-darwin-amd64-20261213.dmg) |
-| 533 款模型配置 | [完整 JSON 配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.11/20261213-voices-v1-pack1.json) |
-| 配置维护规范 | [引擎 5 维护 Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.6.11/beeftv-model-pack-maintenance-engine5.zip) |
+| Windows x64 | [Windows 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/BeefTV-CanvasPro-v2.10.0-windows-amd64-20261214-setup.exe) |
+| macOS Apple 芯片 | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/BeefTV-CanvasPro-v2.10.0-darwin-arm64-20261214.dmg) |
+| macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/BeefTV-CanvasPro-v2.10.0-darwin-amd64-20261214.dmg) |
+| 533 款模型配置 | [完整 JSON 配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/20261213-voices-v1-pack1.json) |
+| 配置维护规范 | [引擎 5 维护 Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/beeftv-model-pack-maintenance-engine5.zip) |
 
-完整文件、对应源码与 SHA256 校验和见 [v2.6.11 发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.6.11)。
+完整文件、对应源码与 SHA256 校验和见 [v2.10.0 发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.10.0)。
 
 ## 安装与更新
 
 1. 保存当前工作。首次安装运行 Windows 安装程序，或将对应芯片 DMG 中的 BeefTV 拖入「应用程序」。
 2. 在「模型配置」填写自己的 CanvasPro API Key，读取可用型号。
-3. 已支持在线更新的用户从侧栏检查程序更新。安装 v2.6.11 后，在「模型配置 → 在线检查更新」预览并应用最新配置，启用音乐、语音与音色库。也可手动导入完整 JSON。
+3. 已支持在线更新的用户可从侧栏检查程序更新。已使用 `20261213-voices-v1-pack1` 的用户无需重新导入。旧配置可在「模型配置 → 在线检查更新」中预览并应用，也可以手动导入完整 JSON。
 
-升级保留项目、素材、历史任务、Key、下载代理、ComfyUI 和已导入配置；运行中任务保留原协议。程序与配置包使用独立签名更新通道，检查配置不会自动应用，支持回退上一版。需要引擎 5 的配置会要求先升级程序；刷新型号不会替换当前配置。
+升级保留项目、素材、历史任务、Key、下载代理、ComfyUI 和已导入配置。运行中任务保留原协议。程序与配置包使用独立签名更新通道，检查配置不会自动应用，支持回退上一版。需要引擎 5 的配置会要求先升级程序。刷新型号不会替换当前配置。
 
 ## 当前能力
 
-- 内置 533 款模型：文字 35、图片 62、视频 434、音频 2。保留 CanvasPro 协议、多图编辑、参考素材上传、ComfyUI 与下载代理。
-- 音乐与语音节点支持声明式参数，音色库可搜索、筛选并免费试听公开样音；多曲目全部保存并展开。结果中断后继续原任务取回，不重发生成。
-- 设置中统一刷新并缓存模型价格，节点显示当前报价、刷新反馈和网页核价入口。金额保留两位小数，按参数预估；最终以服务商实际账单为准。
+- 支持多项目和多窗口创作。图片和视频节点会提醒参考素材数量，由服务端校验提交。修复部分结果先取回时出现空条目、单条音频遗漏和翻译视频配音缺失的问题。
+- 内置 533 款模型，包括文字 35、图片 62、视频 434、音频 2。保留 CanvasPro 协议、多图编辑、参考素材上传、ComfyUI 与下载代理。
+- 音乐与语音节点支持声明式参数，音色库可搜索、筛选并免费试听公开样音。多曲目全部保存并展开。结果中断后继续原任务取回，不重发生成。
+- 设置中统一刷新并缓存模型价格，节点显示当前报价、刷新反馈和网页核价入口。金额保留两位小数，按参数预估。最终以服务商实际账单为准。
 - 官方 BeefTV 登录、充值与余额入口继续移除。公开安装包、配置包和源码不含用户 Key、工作区数据库或个人代理设置。
 
-Windows 安装包未购买代码签名；macOS 为临时签名，未做 Apple 公证，首次打开可能需在系统安全设置中允许。音色试听播放公开样音，不发起付费合成；本次发布验证未调用付费模型。
+Windows 安装包未签名。macOS 应用采用临时签名，未经 Apple 公证，首次打开可能需在系统安全设置中允许。音色试听播放公开样音，不发起付费合成。本次发布验证未调用付费模型。
 
 ## 许可证与来源
 
