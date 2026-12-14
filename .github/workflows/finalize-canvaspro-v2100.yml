@@ -1,0 +1,50 @@
+name: Qualify CanvasPro v2.10.0 release assets
+on:
+  push:
+    branches: [build/canvaspro-finalize-v2100-20261214]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check successful native qualification workflows
+        run: |
+          set -euo pipefail
+          for run in 49222117624 49218114761; do
+            gh run watch "$run" --repo "$GITHUB_REPOSITORY" --exit-status --interval 30
+          done
+      - name: Fetch qualified platform outputs and immutable source
+        run: |
+          set -euo pipefail
+          mkdir dist source artifacts
+          gh run download 49219085100 --repo "$GITHUB_REPOSITORY" --name canvaspro-darwin-arm64 --dir artifacts/arm
+          gh run download 49222117624 --repo "$GITHUB_REPOSITORY" --name canvaspro-darwin-amd64 --dir artifacts/intel
+          gh run download 49218114761 --repo "$GITHUB_REPOSITORY" --name canvaspro-windows-verification --dir artifacts/windows
+          gh release download v2.10.0 --repo "$GITHUB_REPOSITORY" --pattern BeefTV-v2.10.0-windows-amd64.zip --pattern BeefTV-CanvasPro-v2.10.0-windows-amd64-20261214-payload.json --pattern BeefTV-CanvasPro-v2.10.0-20261214-source.tar.gz --dir dist
+          echo '222a7b645c585ab5b374219d905e90ec7cdb7d122fbc052b2e4ce102a6dffbf7  dist/BeefTV-CanvasPro-v2.10.0-20261214-source.tar.gz' | sha256sum -c -
+          tar -xzf dist/BeefTV-CanvasPro-v2.10.0-20261214-source.tar.gz -C source
+      - name: Verify update archives and upload qualified Mac assets to draft
+        run: python .github/scripts/promote-canvaspro-v2100.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: canvaspro-update-qualification
+          path: |
+            dist/build-verification.json
+            dist/updater-status-*.json
+            dist/*smoke*.json
+            dist/signature-*.txt
+            dist/gatekeeper-*.txt
+            dist/SHA256SUMS-*.txt
+          if-no-files-found: warn
+          retention-days: 7
