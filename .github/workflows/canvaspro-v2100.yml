@@ -97,6 +97,19 @@ jobs:
           BEEFTV_MODEL_PACK_TEST_FIXTURES: ${{ github.workspace }}/source/release-tests/document-fixtures.json
         run: |
           set -euo pipefail
+          # Unit tests generate audio with aevalsrc, which is not a shipping filter.
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            if ! HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install ffmpeg; then
+              python -m pip install --only-binary=:all: imageio-ffmpeg==0.6.0
+              mkdir -p "$RUNNER_TEMP/media-test"
+              ln -s "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" "$RUNNER_TEMP/media-test/ffmpeg"
+              ln -s "$BEEFTV_MEDIA_RUNTIME/ffprobe" "$RUNNER_TEMP/media-test/ffprobe"
+              export PATH="$RUNNER_TEMP/media-test:$PATH"
+            fi
+          fi
+          ffmpeg -version
+          ffprobe -version
+          ffmpeg -hide_banner -filters | grep -E 'aevalsrc|silencedetect'
           go test ./internal/modelprices ./internal/modelpackupdate ./cmd/update-release ./internal/desktopupdate ./internal/canvasprocontract ./internal/workspace ./internal/desktopnet ./internal/protocol ./internal/database ./internal/generation ./internal/outbound ./internal/modelcatalog ./internal/mediaattempt ./internal/taskruntime ./internal/task
           go test ./internal/handler -run 'TestOnlineModelPack' -count=1
           BEEFTV_MODEL_PACK_FEED_ACCEPTANCE=1 go test ./internal/modelprices ./internal/modelpackupdate -run TestPublishedModelPackChannel -count=1 -v
