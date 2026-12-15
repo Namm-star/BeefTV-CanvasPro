@@ -12,15 +12,28 @@
 
 | 系统或文件 | 下载 |
 | --- | --- |
+| Android 手机 / 平板（ARM64） | [下载 0.1.3 预览版 APK](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/android-v0.1.3-preview/BeefTV-CanvasPro-Android-0.1.3-preview-arm64-v8a.apk) · [更新说明与源码](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/android-v0.1.3-preview) |
 | Windows x64 | [Windows 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/BeefTV-CanvasPro-v2.10.0-windows-amd64-20261214-setup.exe) |
 | macOS Apple 芯片 | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/BeefTV-CanvasPro-v2.10.0-darwin-arm64-20261214.dmg) |
 | macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/BeefTV-CanvasPro-v2.10.0-darwin-amd64-20261214.dmg) |
 | 533 款模型配置 | [完整 JSON 配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/20261213-voices-v1-pack1.json) |
 | 配置维护规范 | [引擎 5 维护 Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/beeftv-model-pack-maintenance-engine5.zip) |
 
-完整文件、对应源码与 SHA256 校验和见 [v2.10.0 发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.10.0)。
+桌面版完整文件、对应源码与 SHA256 校验和见 [v2.10.0 发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.10.0)。
+
+### 在线更新模型
+
+Windows、macOS、Android 手机和平板共用一份签名模型配置包。桌面端打开「模型配置」，安卓端打开「设置」，在「模型配置包」下点「在线检查更新」，预览变化后确认应用。每台设备分别操作，保留本机 Key，可用型号以该 Key 的权限为准。仅新增兼容型号时无需重装。若提示需要更高版本的引擎，请先更新对应设备上的应用。
 
 ## 安装与更新
+
+### 安卓预览版
+
+适用于 Android 9 及以上的 ARM64 手机和平板。首次安装或从 0.1.2 及更早的版本升级时，下载上方 APK，按系统提示安装。已有用户请直接覆盖安装，卸载会清除本地数据。打开「设置」填写自己的 CanvasPro API Key。
+
+从 0.1.3 起，可在「设置 → 应用更新」检查并下载新版，校验完成后点击「安装更新」并按系统提示确认。模型配置包单独更新。移动端提供图片、视频、音频和文字创作，暂不支持桌面版无限画布。
+
+### 桌面版
 
 1. 保存当前工作。首次安装运行 Windows 安装程序，或将对应芯片 DMG 中的 BeefTV 拖入「应用程序」。
 2. 在「模型配置」填写自己的 CanvasPro API Key，读取可用型号。

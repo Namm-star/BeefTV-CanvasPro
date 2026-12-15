@@ -12,15 +12,28 @@ An independently maintained CanvasPro build based on [BeefTV v2.10.0 stable](htt
 
 | Platform or file | Download |
 | --- | --- |
+| Android phones and tablets (ARM64) | [Download the 0.1.3 preview APK](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/android-v0.1.3-preview/BeefTV-CanvasPro-Android-0.1.3-preview-arm64-v8a.apk) · [Release notes and source](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/android-v0.1.3-preview) |
 | Windows x64 | [Windows installer](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/BeefTV-CanvasPro-v2.10.0-windows-amd64-20261214-setup.exe) |
 | macOS Apple silicon | [Apple silicon DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/BeefTV-CanvasPro-v2.10.0-darwin-arm64-20261214.dmg) |
 | macOS Intel | [Intel DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/BeefTV-CanvasPro-v2.10.0-darwin-amd64-20261214.dmg) |
 | 533-model catalog | [Complete JSON model pack](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/20261213-voices-v1-pack1.json) |
 | Catalog maintenance guide | [Engine 5 maintenance Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/beeftv-model-pack-maintenance-engine5.zip) |
 
-See the [v2.10.0 release](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.10.0) for all files, corresponding source and SHA256 checksums.
+See the [v2.10.0 release](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.10.0) for desktop files, corresponding source and SHA256 checksums.
+
+### Update models online
+
+Windows, macOS, Android phones and tablets share a signed model catalog. Open Model Settings on desktop or Settings on Android. Under Model pack, check for updates, review the changes and apply them on each device. Your saved key stays on the device and determines which models you can use. Compatible additions require no reinstall. If prompted for a newer engine, update the app on that device first.
 
 ## Install and update
+
+### Android preview
+
+For ARM64 phones and tablets running Android 9 or later, download the APK above for your first installation or to upgrade from 0.1.2 or earlier. Install over the existing app to preserve your local data. Enter your own CanvasPro API key in Settings.
+
+Starting with 0.1.3, use Settings → App updates to check for and download new releases. Once verification completes, tap Install update and confirm in Android. Model catalogs update separately. The preview supports image, video, audio and text creation. The desktop infinite canvas is unavailable on mobile.
+
+### Desktop
 
 1. Save your work. For a first installation, run the Windows installer or drag BeefTV from the matching DMG into Applications.
 2. Enter your own CanvasPro API key in Model Settings to load available models.
