@@ -4,7 +4,7 @@
 
 [**下载安装包与配置文件**](#downloads)
 
-基于 [BeefTV v2.10.0 稳定版](https://github.com/glanderness/BeefTV/releases/tag/v2.10.0) 的 CanvasPro 定制版，由独立维护者发布。
+基于 [BeefTV v2.11.2 稳定版](https://github.com/glanderness/BeefTV/releases/tag/v2.11.2) 的 CanvasPro 定制版，由独立维护者发布。
 
 <a id="downloads"></a>
 
@@ -12,14 +12,14 @@
 
 | 系统或文件 | 下载 |
 | --- | --- |
-| Android 手机 / 平板（ARM64） | [下载 0.1.3 预览版 APK](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/android-v0.1.3-preview/BeefTV-CanvasPro-Android-0.1.3-preview-arm64-v8a.apk) · [更新说明与源码](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/android-v0.1.3-preview) |
-| Windows x64 | [Windows 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/BeefTV-CanvasPro-v2.10.0-windows-amd64-20261214-setup.exe) |
-| macOS Apple 芯片 | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/BeefTV-CanvasPro-v2.10.0-darwin-arm64-20261214.dmg) |
-| macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/BeefTV-CanvasPro-v2.10.0-darwin-amd64-20261214.dmg) |
-| 532 款模型配置 | [完整 JSON 配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261215-suanli-kling45-pack1/20261215-suanli-kling45-pack1.json) |
-| 配置维护规范 | [引擎 5 维护 Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.10.0/beeftv-model-pack-maintenance-engine5.zip) |
+| Android 手机 / 平板（ARM64） | [下载 0.1.4 预览版 APK](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/android-v0.1.4-preview/BeefTV-CanvasPro-Android-0.1.4-preview-arm64-v8a.apk) · [更新说明与源码](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/android-v0.1.4-preview) |
+| Windows x64 | [Windows 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.2/BeefTV-CanvasPro-v2.11.2-windows-amd64-20261218-setup.exe) |
+| macOS Apple 芯片 | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.2/BeefTV-CanvasPro-v2.11.2-darwin-arm64-20261218.dmg) |
+| macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.2/BeefTV-CanvasPro-v2.11.2-darwin-amd64-20261218.dmg) |
+| 535 款模型配置 | [完整 JSON 配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.2/20261218-aistars-phase3-v1-pack1.json) |
+| 配置维护规范 | [引擎 5 维护 Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.2/beeftv-model-pack-maintenance-engine5.zip) |
 
-桌面版完整文件、对应源码与 SHA256 校验和见 [v2.10.0 发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.10.0)。
+桌面版完整文件、对应源码与 SHA256 校验和见 [v2.11.2 发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.11.2)。
 
 ### 在线更新模型
 
@@ -35,16 +35,18 @@ Windows、macOS、Android 手机和平板共用一份签名模型配置包。桌
 
 ### 桌面版
 
+**首次升级前请保存画布，退出原版和旧版，并为工作区副本留出磁盘空间。** 从 v2.11.2 起，定制版使用独立的 `BeefTV-CanvasPro` 数据目录。首次启动时，若尚无定制版工作区，程序会从原目录或对应的存储盘复制工作区并升级副本。请接好原存储盘，保留原数据库。未保存的窗口草稿不会复制。两份工作区之后分别保存。
+
 1. 保存当前工作。首次安装运行 Windows 安装程序，或将对应芯片 DMG 中的 BeefTV 拖入「应用程序」。
 2. 在「模型配置」填写自己的 CanvasPro API Key，读取可用型号。
-3. 已支持在线更新的用户可从侧栏检查程序更新。已使用 `20261215-suanli-kling45-pack1` 的用户无需重新导入。旧配置可在「模型配置 → 在线检查更新」中预览并应用，也可以手动导入完整 JSON。
+3. 已支持在线更新的用户可从侧栏检查程序更新。已使用 `20261218-aistars-phase3-v1-pack1` 的用户无需重新导入。旧配置可在「模型配置 → 在线检查更新」中预览并应用，也可以手动导入完整 JSON。
 
 升级保留项目、素材、历史任务、Key、下载代理、ComfyUI 和已导入配置。运行中任务保留原协议。程序与配置包使用独立签名更新通道，检查配置不会自动应用，支持回退上一版。需要引擎 5 的配置会要求先升级程序。刷新型号不会替换当前配置。
 
 ## 当前能力
 
-- 支持多项目和多窗口创作。图片和视频节点会提醒参考素材数量，由服务端校验提交。修复部分结果先取回时出现空条目、单条音频遗漏和翻译视频配音缺失的问题。
-- [在线配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/models-20261215-suanli-kling45-pack1)收录 532 款模型，包括文字 37、图片 62、视频 431、音频 2。保留 CanvasPro 协议、多图编辑、参考素材上传、ComfyUI 与下载代理。
+- 支持多项目和多窗口创作。3D 导演片场支持最长 45 秒的单镜或多镜连贯导出。新增即梦渠道两款可灵 4.5 和 PixVerse V7，Nano Banana 3 新增 8K 选项。
+- [在线配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.11.2)收录 535 款模型，包括文字 37、图片 62、视频 434、音频 2。保留 CanvasPro 协议、多图编辑、参考素材上传、ComfyUI 与下载代理。
 - 音乐与语音节点支持声明式参数，音色库可搜索、筛选并免费试听公开样音。多曲目全部保存并展开。结果中断后继续原任务取回，不重发生成。
 - 设置中统一刷新并缓存模型价格，节点显示当前报价、刷新反馈和网页核价入口。金额保留两位小数，按参数预估。最终以服务商实际账单为准。
 - 官方 BeefTV 登录、充值与余额入口继续移除。公开安装包、配置包和源码不含用户 Key、工作区数据库或个人代理设置。
