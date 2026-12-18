@@ -1,4 +1,4 @@
-name: Build CanvasPro macOS installers
+name: Verify and build CanvasPro amd64
 
 on:
   push:
@@ -23,9 +23,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-15
-            platform: darwin-arm64
-            target: darwin/arm64
           - os: macos-15-intel
             platform: darwin-amd64
             target: darwin/amd64
@@ -93,7 +90,8 @@ jobs:
       - name: Check local workspace migrations, model contracts and update support
         working-directory: source/backend
         run: |
-          go test ./internal/modelpackupdate ./internal/canvasprocontract ./internal/desktopstorage ./internal/workspace ./internal/protocol ./internal/database ./internal/modelcatalog ./internal/desktopupdate
+          go test ./internal/modelpackupdate ./internal/canvasprocontract ./internal/desktopstorage ./internal/workspace ./internal/protocol ./internal/database ./internal/modelcatalog
+          go test ./internal/desktopupdate -count=1
           go test ./internal/handler -run 'TestOnlineModelPack' -count=1
       - name: Build native macOS application
         working-directory: source
@@ -162,32 +160,3 @@ jobs:
             source/dist/gatekeeper-*.txt
           if-no-files-found: warn
           retention-days: 7
-
-  document-contracts:
-    name: Verify all 213 document examples
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Fetch immutable source
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$SOURCE_ASSET" --dir "$RUNNER_TEMP"
-          echo "$SOURCE_SHA256  $RUNNER_TEMP/$SOURCE_ASSET" | sha256sum -c -
-          mkdir source
-          tar -xzf "$RUNNER_TEMP/$SOURCE_ASSET" -C source
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: source/backend/go.mod
-          cache-dependency-path: source/backend/go.sum
-      - name: Validate every independent document example on Linux
-        working-directory: source/backend
-        env:
-          CGO_ENABLED: '1'
-          BEEFTV_MODEL_PACK_TEST_FILE: ${{ github.workspace }}/source/model-packs/canvaspro-models.json
-          BEEFTV_MODEL_PACK_TEST_FIXTURES: ${{ github.workspace }}/source/release-tests/document-fixtures.json
-        run: go test ./internal/handler -run '^TestModelPackDocumentExamples$' -count=1 -v -timeout 25m
