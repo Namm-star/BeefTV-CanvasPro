@@ -13,13 +13,13 @@
 | 系统或文件 | 下载 |
 | --- | --- |
 | Android 手机 / 平板（ARM64） | [下载 0.1.4 预览版 APK](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/android-v0.1.4-preview/BeefTV-CanvasPro-Android-0.1.4-preview-arm64-v8a.apk) · [更新说明与源码](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/android-v0.1.4-preview) |
-| Windows x64 | [Windows 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.2/BeefTV-CanvasPro-v2.11.2-windows-amd64-20261218-setup.exe) |
-| macOS Apple 芯片 | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.2/BeefTV-CanvasPro-v2.11.2-darwin-arm64-20261218.dmg) |
-| macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.2/BeefTV-CanvasPro-v2.11.2-darwin-amd64-20261218.dmg) |
+| Windows x64 | [Windows 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.3/BeefTV-CanvasPro-v2.11.3-windows-amd64-20261219-setup.exe) |
+| macOS Apple 芯片 | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.3/BeefTV-CanvasPro-v2.11.3-darwin-arm64-20261219.dmg) |
+| macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.3/BeefTV-CanvasPro-v2.11.3-darwin-amd64-20261219.dmg) |
 | 541 款模型配置 | [完整 JSON 配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261219-seed26-aistars-phase3-v1-pack1/20261219-seed26-aistars-phase3-v1-pack1.json) |
-| 配置维护规范 | [引擎 5 维护 Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.2/beeftv-model-pack-maintenance-engine5.zip) |
+| 配置维护规范 | [引擎 5 维护 Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.3/beeftv-model-pack-maintenance-engine5.zip) |
 
-桌面版完整文件、对应源码与 SHA256 校验和见 [v2.11.2 发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.11.2)。
+桌面版完整文件、对应源码与 SHA256 校验和见 [v2.11.3 发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.11.3)。
 
 ### 在线更新模型
 
@@ -34,6 +34,8 @@ Windows、macOS、Android 手机和平板共用一份签名模型配置包。桌
 从 0.1.3 起，可在「设置 → 应用更新」检查并下载新版，校验完成后点击「安装更新」并按系统提示确认。模型配置包单独更新。移动端提供图片、视频、音频和文字创作，暂不支持桌面版无限画布。
 
 ### 桌面版
+
+**v2.11.3 已内置 541 款模型配置。** 在侧栏检查程序更新即可升级。Agent 新增 GPT 6.3 的三条线路等 7 款候选，实际可用型号取决于当前配置和 Key 权限。使用「预算内自动执行」时请重新设置 CanvasPro 积分预算，旧版人民币额度不会自动换算。预算只用于能预估费用的生成任务。按 Token 计费或无法估价的生成任务需单独确认。Agent 对话另行计费，不占用生成预算。
 
 **首次升级前请保存画布，退出原版和旧版，并为工作区副本留出磁盘空间。** 从 v2.11.2 起，定制版使用独立的 `BeefTV-CanvasPro` 数据目录。首次启动时，若尚无定制版工作区，程序会从原目录或对应的存储盘复制工作区并升级副本。请接好原存储盘，保留原数据库。未保存的窗口草稿不会复制。两份工作区之后分别保存。
 
