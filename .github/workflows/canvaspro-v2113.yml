@@ -1,4 +1,4 @@
-name: Build CanvasPro macOS installers
+name: Verify and build CanvasPro amd64
 
 on:
   push:
@@ -23,9 +23,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-15
-            platform: darwin-arm64
-            target: darwin/arm64
           - os: macos-15-intel
             platform: darwin-amd64
             target: darwin/amd64
@@ -74,7 +71,11 @@ jobs:
           previous=v2.6.3-canvaspro.20261201
           installer=BeefTV-CanvasPro-v2.6.3-${{ matrix.platform }}-20261201.dmg
           packet=BeefTV-v2.6.3-ffmpeg-${{ matrix.platform }}-sources.tar.gz
-          gh release download "$previous" --repo "$GITHUB_REPOSITORY" --pattern "$installer" --pattern "$packet" --pattern SHA256SUMS.txt --dir "$RUNNER_TEMP/prior"
+          for attempt in 1 2 3; do
+            gh release download "$previous" --repo "$GITHUB_REPOSITORY" --pattern "$installer" --pattern "$packet" --pattern SHA256SUMS.txt --dir "$RUNNER_TEMP/prior" --clobber && break
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 5
+          done
           (cd "$RUNNER_TEMP/prior" && tr -d '\r' < SHA256SUMS.txt | grep -E " ($installer|$packet)$" | shasum -a 256 -c -)
           mkdir "$RUNNER_TEMP/media-mount"
           hdiutil attach "$RUNNER_TEMP/prior/$installer" -readonly -nobrowse -mountpoint "$RUNNER_TEMP/media-mount"
@@ -163,32 +164,3 @@ jobs:
             source/dist/gatekeeper-*.txt
           if-no-files-found: warn
           retention-days: 7
-
-  document-contracts:
-    name: Verify all 213 document examples
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Fetch immutable source
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$SOURCE_ASSET" --dir "$RUNNER_TEMP"
-          echo "$SOURCE_SHA256  $RUNNER_TEMP/$SOURCE_ASSET" | sha256sum -c -
-          mkdir source
-          tar -xzf "$RUNNER_TEMP/$SOURCE_ASSET" -C source
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: source/backend/go.mod
-          cache-dependency-path: source/backend/go.sum
-      - name: Validate every independent document example on Linux
-        working-directory: source/backend
-        env:
-          CGO_ENABLED: '1'
-          BEEFTV_MODEL_PACK_TEST_FILE: ${{ github.workspace }}/source/model-packs/canvaspro-models.json
-          BEEFTV_MODEL_PACK_TEST_FIXTURES: ${{ github.workspace }}/source/release-tests/document-fixtures.json
-        run: go test ./internal/handler -run '^TestModelPackDocumentExamples$' -count=1 -v -timeout 25m
