@@ -6,7 +6,7 @@ permissions:
   contents: write
 jobs:
   platform:
-    name: Check Unix permissions and symbolic links
+    name: Confirm every Windows-dependent case on Linux
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -23,6 +23,30 @@ jobs:
         with:
           go-version-file: backend/go.mod
           cache-dependency-path: backend/go.sum
-      - name: Test CLI symlink handling and Unix file permissions
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.2'
+      - name: Install media tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fontconfig fonts-noto-cjk
+          sh plugin-packages/build-packages.sh
+      - name: Test desktop dependencies
         working-directory: backend
-        run: go test -count=1 -timeout 8m ./internal/skillhubcli ./internal/webauth
+        env:
+          CGO_ENABLED: '1'
+          GIN_MODE: release
+        run: |
+          set -euo pipefail
+          go test -count=1 -p 4 -timeout 12m -json -run '^(TestClaimCrashBeforeReserveThenRetryChargesDaily|TestDeleteAndAdmissionDoNotDropQueuedTaskMaterial|TestDeleteAssetAndResourcesConcurrentRestoreKeepsActiveAsset|TestLeftoverFailedClaimCrashKeepsOriginalDaily|TestPendingHeldWitnessReopenRetryDoesNotDoubleCharge|TestReadyMissingRestoreSaveFailureReopenKeepsDaily|TestReadyMissingRestoreWriteFailureReopenKeepsDaily|TestReadyReopenRetryDoesNotReserve|TestStoreUpsertEncryptsSecretsAndRedactsViews|TestCanvasCommitRollbackRetainsRevision|TestConcurrentExecuteCreatesOneTask|TestConcurrentOwnersCannotStealLiveLease|TestConfirmScopeAndOwnerProtected|TestExecuteCommitLossRestartsToOneRow|TestExecuteFailsClosedOnProtectedInputAndNilTask|TestExpiredLeaseAndStaleProposalRejected|TestLiveLeaseRejectsForeignOwnerUntilExpiry|TestProposalConfirmationIsNotStateFlag|TestSubmitReceiptReplayDoesNotCreateSecondTask|TestValidateImageHistoryResultWriteChecksAssetOwnership|TestCreativeBibleCRUDRevisionCASAndScopeResolution|TestCreativeBibleLockGuardAndDigestLabel|TestCreativeBibleNoOpSavePreservesRevision|TestCreativeBibleProductionPolicyPartialMergeClearAndDigest|TestResolveScopeSharesBibleAcrossWorkspaceProjectEpisodes|TestPathJailCanonicalizesLibrarySymlinkAndRejectsEscapingSymlinks|TestRendererAbortsStalledFFmpeg|TestRendererKeepsBoundedFFmpegLogOnFailure|TestRendererRejectsDurationMismatchFakeOutput|TestRendererRejectsNonMediaFakeOutput|TestRendererRejectsVideoOnlyFakeOutput|TestSubtitleFontFailureWithSuccessfulExit|TestJailValidationRootsOverlapSymlinksAndUNC|TestMountRootSymlinkSwapAndAllowlistRevalidationFailClosed|TestScanBrowseSearchPreviewMaterializeAndUnmountReadOnly|TestChapterApplyConcurrentCASKeepsOneReceipt|TestChapterApplyFailedFirstWriteLeavesNoReceiptThenReviewSnapshotSucceeds|TestChapterApplyReceiptSurvivesSQLiteRestart|TestChapterApplySameIdentityConcurrentReplay|TestSkillBundleAcceptsScriptsExecutablesAndLargeFilesWhileRejectingSecretsAndLinks|TestConfigValidationAndStrictSecretFiles)$' ./internal/asset ./internal/assistantmcp ./internal/creation ./internal/creativebible ./internal/eagle ./internal/editing ./internal/localmount ./internal/project ./internal/skillhubcli ./internal/webauth > "$RUNNER_TEMP/test.json"
+          python3 - "$RUNNER_TEMP/test.json" <<'PY'
+          import json,sys
+          expected=set([('asset', 'TestClaimCrashBeforeReserveThenRetryChargesDaily'), ('asset', 'TestDeleteAndAdmissionDoNotDropQueuedTaskMaterial'), ('asset', 'TestDeleteAssetAndResourcesConcurrentRestoreKeepsActiveAsset'), ('asset', 'TestLeftoverFailedClaimCrashKeepsOriginalDaily'), ('asset', 'TestPendingHeldWitnessReopenRetryDoesNotDoubleCharge'), ('asset', 'TestReadyMissingRestoreSaveFailureReopenKeepsDaily'), ('asset', 'TestReadyMissingRestoreWriteFailureReopenKeepsDaily'), ('asset', 'TestReadyReopenRetryDoesNotReserve'), ('assistantmcp', 'TestStoreUpsertEncryptsSecretsAndRedactsViews'), ('creation', 'TestCanvasCommitRollbackRetainsRevision'), ('creation', 'TestConcurrentExecuteCreatesOneTask'), ('creation', 'TestConcurrentOwnersCannotStealLiveLease'), ('creation', 'TestConfirmScopeAndOwnerProtected'), ('creation', 'TestExecuteCommitLossRestartsToOneRow'), ('creation', 'TestExecuteFailsClosedOnProtectedInputAndNilTask'), ('creation', 'TestExpiredLeaseAndStaleProposalRejected'), ('creation', 'TestLiveLeaseRejectsForeignOwnerUntilExpiry'), ('creation', 'TestProposalConfirmationIsNotStateFlag'), ('creation', 'TestSubmitReceiptReplayDoesNotCreateSecondTask'), ('creation', 'TestValidateImageHistoryResultWriteChecksAssetOwnership'), ('creativebible', 'TestCreativeBibleCRUDRevisionCASAndScopeResolution'), ('creativebible', 'TestCreativeBibleLockGuardAndDigestLabel'), ('creativebible', 'TestCreativeBibleNoOpSavePreservesRevision'), ('creativebible', 'TestCreativeBibleProductionPolicyPartialMergeClearAndDigest'), ('creativebible', 'TestResolveScopeSharesBibleAcrossWorkspaceProjectEpisodes'), ('eagle', 'TestPathJailCanonicalizesLibrarySymlinkAndRejectsEscapingSymlinks'), ('editing', 'TestRendererAbortsStalledFFmpeg'), ('editing', 'TestRendererKeepsBoundedFFmpegLogOnFailure'), ('editing', 'TestRendererRejectsDurationMismatchFakeOutput'), ('editing', 'TestRendererRejectsNonMediaFakeOutput'), ('editing', 'TestRendererRejectsVideoOnlyFakeOutput'), ('editing', 'TestSubtitleFontFailureWithSuccessfulExit'), ('localmount', 'TestJailValidationRootsOverlapSymlinksAndUNC'), ('localmount', 'TestMountRootSymlinkSwapAndAllowlistRevalidationFailClosed'), ('localmount', 'TestScanBrowseSearchPreviewMaterializeAndUnmountReadOnly'), ('project', 'TestChapterApplyConcurrentCASKeepsOneReceipt'), ('project', 'TestChapterApplyFailedFirstWriteLeavesNoReceiptThenReviewSnapshotSucceeds'), ('project', 'TestChapterApplyReceiptSurvivesSQLiteRestart'), ('project', 'TestChapterApplySameIdentityConcurrentReplay'), ('skillhubcli', 'TestSkillBundleAcceptsScriptsExecutablesAndLargeFilesWhileRejectingSecretsAndLinks'), ('webauth', 'TestConfigValidationAndStrictSecretFiles')])
+          passed=set()
+          for l in open(sys.argv[1]):
+              x=json.loads(l)
+              if x.get('Test') and x['Action']=='pass':
+                  passed.add((x['Package'].split('/')[-1],x['Test']))
+          print('Verified',len(passed & expected),'of',len(expected))
+          assert expected<=passed,expected-passed
+          PY
