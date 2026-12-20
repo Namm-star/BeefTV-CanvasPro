@@ -4,7 +4,7 @@
 
 [**Download installers and model pack**](#downloads)
 
-An independently maintained CanvasPro build based on [BeefTV v2.11.2 stable](https://github.com/glanderness/BeefTV/releases/tag/v2.11.2).
+An independently maintained CanvasPro build based on [BeefTV v2.11.4 stable](https://github.com/glanderness/BeefTV/releases/tag/v2.11.4).
 
 <a id="downloads"></a>
 
@@ -13,13 +13,13 @@ An independently maintained CanvasPro build based on [BeefTV v2.11.2 stable](htt
 | Platform or file | Download |
 | --- | --- |
 | Android phones and tablets (ARM64) | [Download the 0.1.4 preview APK](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/android-v0.1.4-preview/BeefTV-CanvasPro-Android-0.1.4-preview-arm64-v8a.apk) · [Release notes and source](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/android-v0.1.4-preview) |
-| Windows x64 | [Windows installer](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.3/BeefTV-CanvasPro-v2.11.3-windows-amd64-20261219-setup.exe) |
-| macOS Apple silicon | [Apple silicon DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.3/BeefTV-CanvasPro-v2.11.3-darwin-arm64-20261219.dmg) |
-| macOS Intel | [Intel DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.3/BeefTV-CanvasPro-v2.11.3-darwin-amd64-20261219.dmg) |
+| Windows x64 | [Windows installer](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.4/BeefTV-CanvasPro-v2.11.4-windows-amd64-20261220-setup.exe) |
+| macOS Apple silicon | [Apple silicon DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.4/BeefTV-CanvasPro-v2.11.4-darwin-arm64-20261220.dmg) |
+| macOS Intel | [Intel DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.4/BeefTV-CanvasPro-v2.11.4-darwin-amd64-20261220.dmg) |
 | 541-model catalog | [Complete JSON model pack](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261219-seed26-aistars-phase3-v1-pack1/20261219-seed26-aistars-phase3-v1-pack1.json) |
-| Catalog maintenance guide | [Engine 5 maintenance Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.3/beeftv-model-pack-maintenance-engine5.zip) |
+| Catalog maintenance guide | [Engine 5 maintenance Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.4/beeftv-model-pack-maintenance-engine5.zip) |
 
-See the [v2.11.3 release](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.11.3) for desktop files, corresponding source and SHA256 checksums.
+See the [v2.11.4 release](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.11.4) for desktop files, corresponding source and SHA256 checksums.
 
 ### Update models online
 
@@ -35,7 +35,9 @@ Starting with 0.1.3, use Settings → App updates to check for and download new 
 
 ### Desktop
 
-**v2.11.3 includes the 541-model catalog.** Check for app updates in the sidebar. Agent adds seven model options, including three GPT 6.3 routes. Availability depends on your active catalog and API key. To use automatic generation, set a new budget in CanvasPro credits. Previous CNY limits are not converted. Only generation with a known estimate is eligible. Token-billed or unpriced generation requires confirmation. Agent conversations are billed separately and do not count toward this budget.
+**Desktop v2.11.4 adds featured templates.** Check for updates in the sidebar, save your canvases, then install and restart. This release keeps the 541-model catalog. If you already use this pack, you can keep it. Model availability depends on your active catalog and API key.
+
+Agent budgets use CanvasPro credits. Token-billed or unpriced generation requires confirmation. Agent conversations are billed separately and do not count toward the generation budget. If you previously set a budget in CNY, set a new limit in credits.
 
 **Save your canvases, close both editions and allow disk space for a workspace copy before upgrading.** Starting with v2.11.2, the custom edition uses a separate `BeefTV-CanvasPro` data folder. On first launch, if no custom workspace exists, it copies the previous workspace and upgrades the copy. Connect the original storage drive and keep the original database. Unsaved window drafts are excluded. The two workspaces then save changes independently.
 
@@ -47,7 +49,8 @@ Upgrades preserve projects, media, task history, keys, download proxies, ComfyUI
 
 ## Capabilities
 
-- Work with multiple projects and windows. The 3D director stage can export up to 45 seconds across one or multiple shots. This catalog adds video models including Seedance 2.6, Flash and Muse Video 2.0, plus 2:3 and 3:2 aspect ratios for 15 image models.
+- Browse featured templates by category with on-demand cover loading. Import canvas layouts with available assets and prompts. For video-only templates, use the preview as a reference for an Agent draft.
+- Work with multiple projects and windows. The 3D director stage can export up to 45 seconds across one or multiple shots.
 - The [online catalog](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/models-20261219-seed26-aistars-phase3-v1-pack1) includes 541 models, with 37 text, 62 image, 440 video and 2 audio models. The app retains CanvasPro protocols, multi-image editing, reference uploads, ComfyUI and download proxies.
 - Music and speech nodes support declarative controls, a searchable and filterable voice library, and free public audio samples. All returned tracks are saved and expanded. Interrupted downloads recover the original task without another generation submission.
 - Refresh and persist a shared model price catalog in settings. Nodes display the current quote, refresh feedback and a link to verify website prices. Amounts use two decimal places and parameter-based estimates. The service provider's bill is authoritative.

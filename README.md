@@ -4,7 +4,7 @@
 
 [**下载安装包与配置文件**](#downloads)
 
-基于 [BeefTV v2.11.2 稳定版](https://github.com/glanderness/BeefTV/releases/tag/v2.11.2) 的 CanvasPro 定制版，由独立维护者发布。
+基于 [BeefTV v2.11.4 稳定版](https://github.com/glanderness/BeefTV/releases/tag/v2.11.4) 的 CanvasPro 定制版，由独立维护者发布。
 
 <a id="downloads"></a>
 
@@ -13,13 +13,13 @@
 | 系统或文件 | 下载 |
 | --- | --- |
 | Android 手机 / 平板（ARM64） | [下载 0.1.4 预览版 APK](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/android-v0.1.4-preview/BeefTV-CanvasPro-Android-0.1.4-preview-arm64-v8a.apk) · [更新说明与源码](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/android-v0.1.4-preview) |
-| Windows x64 | [Windows 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.3/BeefTV-CanvasPro-v2.11.3-windows-amd64-20261219-setup.exe) |
-| macOS Apple 芯片 | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.3/BeefTV-CanvasPro-v2.11.3-darwin-arm64-20261219.dmg) |
-| macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.3/BeefTV-CanvasPro-v2.11.3-darwin-amd64-20261219.dmg) |
+| Windows x64 | [Windows 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.4/BeefTV-CanvasPro-v2.11.4-windows-amd64-20261220-setup.exe) |
+| macOS Apple 芯片 | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.4/BeefTV-CanvasPro-v2.11.4-darwin-arm64-20261220.dmg) |
+| macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.4/BeefTV-CanvasPro-v2.11.4-darwin-amd64-20261220.dmg) |
 | 541 款模型配置 | [完整 JSON 配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261219-seed26-aistars-phase3-v1-pack1/20261219-seed26-aistars-phase3-v1-pack1.json) |
-| 配置维护规范 | [引擎 5 维护 Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.3/beeftv-model-pack-maintenance-engine5.zip) |
+| 配置维护规范 | [引擎 5 维护 Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.4/beeftv-model-pack-maintenance-engine5.zip) |
 
-桌面版完整文件、对应源码与 SHA256 校验和见 [v2.11.3 发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.11.3)。
+桌面版完整文件、对应源码与 SHA256 校验和见 [v2.11.4 发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.11.4)。
 
 ### 在线更新模型
 
@@ -35,7 +35,9 @@ Windows、macOS、Android 手机和平板共用一份签名模型配置包。桌
 
 ### 桌面版
 
-**v2.11.3 已内置 541 款模型配置。** 在侧栏检查程序更新即可升级。Agent 新增 GPT 6.3 的三条线路等 7 款候选，实际可用型号取决于当前配置和 Key 权限。使用「预算内自动执行」时请重新设置 CanvasPro 积分预算，旧版人民币额度不会自动换算。预算只用于能预估费用的生成任务。按 Token 计费或无法估价的生成任务需单独确认。Agent 对话另行计费，不占用生成预算。
+**桌面版 v2.11.4 新增精选模板。** 在侧栏检查程序更新，保存画布后按提示安装并重启。本版沿用 541 款模型配置，已应用相同配置包的用户无需重复导入。实际可用型号由当前配置和 API Key 权限决定。
+
+Agent 的自动执行预算以 CanvasPro 积分计算。按 Token 计费或无法估价的生成任务需单独确认。Agent 对话另行计费，不占用生成预算。使用早期人民币预算的用户请重新设置积分额度。
 
 **首次升级前请保存画布，退出原版和旧版，并为工作区副本留出磁盘空间。** 从 v2.11.2 起，定制版使用独立的 `BeefTV-CanvasPro` 数据目录。首次启动时，若尚无定制版工作区，程序会从原目录或对应的存储盘复制工作区并升级副本。请接好原存储盘，保留原数据库。未保存的窗口草稿不会复制。两份工作区之后分别保存。
 
@@ -47,7 +49,8 @@ Windows、macOS、Android 手机和平板共用一份签名模型配置包。桌
 
 ## 当前能力
 
-- 支持多项目和多窗口创作。3D 导演片场支持最长 45 秒的单镜或多镜连贯导出。本次配置包新增 Seedance 2.6、Flash 和 Muse Video 2.0 等视频型号，并为 15 款即梦图片模型增加 2:3、3:2 画幅。
+- 精选模板按分类浏览，封面按需加载。可导入画布结构及模板提供的素材和提示词。只有成片的模板可用作助手改编参考。
+- 支持多项目和多窗口创作。3D 导演片场支持最长 45 秒的单镜或多镜连贯导出。
 - [在线配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/models-20261219-seed26-aistars-phase3-v1-pack1)收录 541 款模型，包括文字 37、图片 62、视频 440、音频 2。保留 CanvasPro 协议、多图编辑、参考素材上传、ComfyUI 与下载代理。
 - 音乐与语音节点支持声明式参数，音色库可搜索、筛选并免费试听公开样音。多曲目全部保存并展开。结果中断后继续原任务取回，不重发生成。
 - 设置中统一刷新并缓存模型价格，节点显示当前报价、刷新反馈和网页核价入口。金额保留两位小数，按参数预估。最终以服务商实际账单为准。
