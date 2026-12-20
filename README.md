@@ -16,7 +16,7 @@
 | Windows x64 | [Windows 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.5/BeefTV-CanvasPro-v2.11.5-windows-amd64-20261220-setup.exe) |
 | macOS Apple 芯片 | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.5/BeefTV-CanvasPro-v2.11.5-darwin-arm64-20261220.dmg) |
 | macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.5/BeefTV-CanvasPro-v2.11.5-darwin-amd64-20261220.dmg) |
-| 541 款模型配置 | [完整 JSON 配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261219-seed26-aistars-phase3-v1-pack1/20261219-seed26-aistars-phase3-v1-pack1.json) |
+| 559 款模型配置 | [完整 JSON 配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261220-suanli-b104-v1-pack1/20261220-suanli-b104-v1-pack1.json) |
 | 配置维护规范 | [引擎 5 维护 Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.5/beeftv-model-pack-maintenance-engine5.zip) |
 
 桌面版完整文件、对应源码与 SHA256 校验和见 [v2.11.5 发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.11.5)。
@@ -35,7 +35,7 @@ Windows、macOS、Android 手机和平板共用一份签名模型配置包。桌
 
 ### 桌面版
 
-**桌面版 v2.11.5 修复旧工作区的默认模型选择。** 升级会保留 CanvasPro 与自定义渠道的有效选择。如果影音检查等功能原来使用的渠道已停用，请在「模型配置」中重新选择可用模型。已应用相同的 541 款模型配置包时，无需重复导入。
+**桌面版 v2.11.5 修复旧工作区的默认模型选择。** 升级会保留 CanvasPro 与自定义渠道的有效选择。如果影音检查等功能原来使用的渠道已停用，请在「模型配置」中重新选择可用模型。模型目录需在「模型配置」中单独检查更新。
 
 Agent 的自动执行预算以 CanvasPro 积分计算。按 Token 计费或无法估价的生成任务需单独确认。Agent 对话另行计费，不占用生成预算。使用早期人民币预算的用户请重新设置积分额度。
 
@@ -43,7 +43,7 @@ Agent 的自动执行预算以 CanvasPro 积分计算。按 Token 计费或无�
 
 1. 保存当前工作。首次安装运行 Windows 安装程序，或将对应芯片 DMG 中的 BeefTV 拖入「应用程序」。
 2. 在「模型配置」填写自己的 CanvasPro API Key，读取可用型号。
-3. 已支持在线更新的用户可从侧栏检查程序更新。已使用 `20261219-seed26-aistars-phase3-v1-pack1` 的用户无需重新导入。旧配置可在「模型配置 → 在线检查更新」中预览并应用，也可以手动导入完整 JSON。
+3. 已支持在线更新的用户可从侧栏检查程序更新。已使用 `20261220-suanli-b104-v1-pack1` 的用户无需重新导入。旧配置可在「模型配置 → 在线检查更新」中预览并应用，也可以手动导入完整 JSON。
 
 升级保留项目、素材、历史任务、Key、下载代理、ComfyUI 和已导入配置。运行中任务保留原协议。程序与配置包使用独立签名更新通道，检查配置不会自动应用，支持回退上一版。已支持引擎 5 的版本可以直接更新本次配置包。刷新型号不会替换当前配置。
 
@@ -51,7 +51,7 @@ Agent 的自动执行预算以 CanvasPro 积分计算。按 Token 计费或无�
 
 - 精选模板按分类浏览，封面按需加载。可导入画布结构及模板提供的素材和提示词。只有成片的模板可用作助手改编参考。
 - 支持多项目和多窗口创作。3D 导演片场支持最长 45 秒的单镜或多镜连贯导出。
-- [在线配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/models-20261219-seed26-aistars-phase3-v1-pack1)收录 541 款模型，包括文字 37、图片 62、视频 440、音频 2。保留 CanvasPro 协议、多图编辑、参考素材上传、ComfyUI 与下载代理。
+- [在线配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/models-20261220-suanli-b104-v1-pack1)收录 559 款模型，包括文字 37、图片 62、视频 458、音频 2。保留 CanvasPro 协议、多图编辑、参考素材上传、ComfyUI 与下载代理。
 - 音乐与语音节点支持声明式参数，音色库可搜索、筛选并免费试听公开样音。多曲目全部保存并展开。结果中断后继续原任务取回，不重发生成。
 - 设置中统一刷新并缓存模型价格，节点显示当前报价、刷新反馈和网页核价入口。金额保留两位小数，按参数预估。最终以服务商实际账单为准。
 - 官方 BeefTV 登录、充值与余额入口继续移除。公开安装包、配置包和源码不含用户 Key、工作区数据库或个人代理设置。
