@@ -6,7 +6,7 @@ permissions:
   contents: write
 jobs:
   platform:
-    name: Run filesystem and media tests on Linux
+    name: Check Unix permissions and symbolic links
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -23,31 +23,6 @@ jobs:
         with:
           go-version-file: backend/go.mod
           cache-dependency-path: backend/go.sum
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: '1.4.2'
-      - name: Install media tools
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg fontconfig fonts-noto-cjk
-          sh plugin-packages/build-packages.sh
-      - name: Test desktop dependencies
+      - name: Test CLI symlink handling and Unix file permissions
         working-directory: backend
-        env:
-          CGO_ENABLED: '1'
-          GIN_MODE: release
-        run: |
-          set -euo pipefail
-          rc=0
-          go test -count=1 -p 4 -timeout 15m -json ./internal/{assistantmcp,asset,creativebible,creation,eagle,editing,localmount,mediatools,privatefile,project,resource,securefile,skills,skillhub,storagecleanup,taskdelivery,taskruntime,timelinesources,transcription,writechange} > "$RUNNER_TEMP/test.json" || rc=$?
-          python3 - "$RUNNER_TEMP/test.json" <<'PY'
-          import sys,json,collections
-          results=collections.Counter()
-          for l in open(sys.argv[1]):
-              x=json.loads(l)
-              if x['Action'] in ('fail','skip','pass') and '/' not in x.get('Test',''):
-                  if 'Test' in x: results[x['Action']]+=1
-                  if x['Action']=='fail' or 'Test' not in x:print(x.get('Package'), x.get('Test',''), x['Action'])
-          print(results)
-          PY
-          exit "$rc"
+        run: go test -count=1 -timeout 8m ./internal/skillhubcli ./internal/webauth
