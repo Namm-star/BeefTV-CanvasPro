@@ -1,4 +1,4 @@
-name: Verify CanvasPro Windows v2.11.4
+name: Verify CanvasPro Windows upgrade v2.11.4
 
 on:
   push:
@@ -81,24 +81,16 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Online catalog fixture download failed' }
           python .github/scripts/online-pack-native-smoke.py --executable (Join-Path $env:WINDOWS_PAYLOAD_DIR 'BeefTV.exe') --pack "$env:RUNNER_TEMP/online-catalog/20261219-seed26-aistars-phase3-v1-pack1.json" --report "$PWD/source/dist/online-pack-smoke-windows-amd64.json"
           if ($LASTEXITCODE -ne 0) { throw 'Online model pack lifecycle failed' }
-      - name: Install NSIS for installer probe fixtures
+      - name: Verify installer lifecycle evidence for the same package
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
-          choco install nsis --yes --no-progress --limit-output
-          if ($LASTEXITCODE -ne 0) { throw 'NSIS installation failed' }
-          $compilerDir = Join-Path ${env:ProgramFiles(x86)} 'NSIS'
-          if (!(Test-Path -LiteralPath (Join-Path $compilerDir 'makensis.exe'))) { throw 'NSIS compiler missing' }
-          $compilerDir >> $env:GITHUB_PATH
-      - name: Verify WebView probe and installer lifecycle
-        working-directory: source
-        shell: pwsh
-        run: |
-          python scripts/smoke-desktop-installer.py --platform windows-amd64 --probe-only
-          if ($LASTEXITCODE -ne 0) { throw 'WebView probe failed' }
-          python scripts/smoke-desktop-installer.py --platform windows-amd64 --installer (Join-Path $env:RUNNER_TEMP $env:WINDOWS_ASSET) --payload $env:WINDOWS_PAYLOAD_DIR
-          if ($LASTEXITCODE -ne 0) { throw 'Installer lifecycle failed' }
-          New-Item -ItemType Directory -Path dist -Force | Out-Null
-          @{version='v2.11.4';sourceCommit=$env:SOURCE_COMMIT;installerSHA256=$env:WINDOWS_SHA256;payloadVerified=$true;nativeInstallerLifecyclePassed=$true;paidRequests=0} | ConvertTo-Json | Set-Content -LiteralPath dist/windows-installer-smoke.json
+          gh run download 50604154297 --repo $env:GITHUB_REPOSITORY --name canvaspro-windows-verification --dir installer-evidence
+          if ($LASTEXITCODE -ne 0) { throw 'Missing first-run reports' }
+          $prior = Get-Content installer-evidence/windows-installer-smoke.json -Raw | ConvertFrom-Json
+          if (!$prior.nativeInstallerLifecyclePassed -or !$prior.payloadVerified -or $prior.sourceCommit -ne $env:SOURCE_COMMIT -or $prior.installerSHA256 -ne $env:WINDOWS_SHA256) { throw 'Wrong installer evidence' }
+          Copy-Item installer-evidence/windows-installer-smoke.json source/dist/
       - uses: actions/setup-go@v5
         with:
           go-version-file: source/backend/go.mod
@@ -114,10 +106,17 @@ jobs:
           $actual = (Get-FileHash -LiteralPath ../dist/BeefTV-v2.11.4-windows-amd64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
           if ($actual -ne '5a95f24f970c28e159813c492f7bd66aacdc3b1f9924905e0c5e20ebcd2d50a1') { throw 'Verified installer payload produced a different update archive' }
           $upgrade = Get-Content -LiteralPath ../scripts/test-windows-published-upgrade.py -Raw
+          # Closing a window normally minimizes to tray. Only the temporary test workspace should exit on close.
+          $needle = '    data.mkdir()'
+          if (!$upgrade.Contains($needle)) { throw 'Missing test workspace setup' }
+          $preference = '    (data/"workspace-preferences.json").write_text(json.dumps(dict(revision=1,preferences=dict(closeWindowBehavior="quit"))), encoding="utf-8")'
+          $upgrade = $upgrade.Replace($needle, $needle + [Environment]::NewLine + $preference)
           $upgrade.Replace('github.com/glanderness/BeefTV/releases/', 'github.com/Namm-star/BeefTV-CanvasPro/releases/') | Set-Content ../dist/check-upgrade.py -Encoding utf8
           '{"currentLayout":[{"version":"v2.11.3","sha256":"7c789f1de6422d6bb99382ad04851ea07adbb333093d8899707ee09e54d731c7"}]}' | Set-Content ../dist/windows-upgrade-fixtures.json -Encoding utf8
           python ../dist/check-upgrade.py --version v2.11.4 --archive ../dist/BeefTV-v2.11.4-windows-amd64.zip --output ../dist/upgrade-smoke-windows-amd64.json
           if ($LASTEXITCODE -ne 0) { throw 'Upgrade from v2.11.3 or rollback failed' }
+          $draft = gh api "repos/$env:GITHUB_REPOSITORY/releases/489844433" | ConvertFrom-Json
+          if (!$draft.draft -or $draft.tag_name -ne $env:RELEASE_TAG) { throw 'Expected v2.11.4 draft' }
           gh release upload v2.11.4 --repo $env:GITHUB_REPOSITORY ../dist/BeefTV-v2.11.4-windows-amd64.zip
           if ($LASTEXITCODE -ne 0) { throw 'Update archive upload failed' }
       - uses: actions/upload-artifact@v4
