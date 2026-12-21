@@ -1,6 +1,12 @@
-# 拾光生图 · Photoshop Mac 版 1.2.2 公开内测
+# 拾光生图 · Photoshop Mac 版 1.2.3 公开内测
 
-**本版尚未在 Mac 真机上完成安装和生图验证。** 已在 Windows 版 Photoshop 25.12 验证 UXP 取图与回填，并用 WebKit 回放两组商品图任务。建议用测试文档或副本体验。
+**本版尚未在 Mac 真机上完成安装和生图验证。** 批量管理已在 Windows 上用 WebKit 和 Chromium 测试，上游响应由本地模拟。建议用测试文档或副本体验。
+
+## 从 1.2.2 升级
+
+在「设置 → 拾光生图插件」点击「检查插件更新」。校验通过后会下载适合当前架构的 ZIP 并在访达中定位。请等在途任务结束，保存工作、退出 Photoshop，完整解压后按下方步骤安装，无需先卸载。升级时请同时更新本机图片服务和 Creative Cloud 中的面板。
+
+1.2.3 新增「任务 → 批量管理」，支持按批次或勾选暂停、继续、取消本地排队。如需立刻停止后续提交，先点「暂停新提交」。确认取消时已发出的生图请求会自动跳过，继续取图和保存。单独暂停的任务在重开面板或恢复队列后仍需手动继续。
 
 ## 下载安装包
 
@@ -8,8 +14,8 @@
 
 | 电脑 | 下载 |
 | --- | --- |
-| Apple 芯片（M 系列） | [拾光生图 1.2.2 · Apple 芯片版](https://raw.githubusercontent.com/Namm-star/BeefTV-CanvasPro/shiguang-ps/mac/darwin-arm64/Shiguang-PS-1.2.2-darwin-arm64.zip) |
-| Intel 处理器 | [拾光生图 1.2.2 · Intel 版](https://raw.githubusercontent.com/Namm-star/BeefTV-CanvasPro/shiguang-ps/mac/darwin-x64/Shiguang-PS-1.2.2-darwin-x64.zip) |
+| Apple 芯片（M 系列） | [拾光生图 1.2.3 · Apple 芯片版](https://raw.githubusercontent.com/Namm-star/BeefTV-CanvasPro/shiguang-ps/mac/darwin-arm64/Shiguang-PS-1.2.3-darwin-arm64.zip) |
+| Intel 处理器 | [拾光生图 1.2.3 · Intel 版](https://raw.githubusercontent.com/Namm-star/BeefTV-CanvasPro/shiguang-ps/mac/darwin-x64/Shiguang-PS-1.2.3-darwin-x64.zip) |
 
 [下载文件 SHA-256 校验值](./SHA256SUMS.txt)
 
