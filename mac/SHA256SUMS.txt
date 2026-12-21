@@ -1,0 +1,2 @@
+2cca5a24d6080cd20b0650679ea7893973dd43637a7b46fa724f94d000c8b6a5  darwin-arm64/Shiguang-PS-1.2.2-darwin-arm64.zip
+704ccb69c669648a89404b1502804c3c6da13f4f631f65a58c8616f73e1ae206  darwin-x64/Shiguang-PS-1.2.2-darwin-x64.zip
