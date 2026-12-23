@@ -16,7 +16,7 @@ An independently maintained CanvasPro build based on [BeefTV v2.11.4 stable](htt
 | Windows x64 | [Windows installer](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.5/BeefTV-CanvasPro-v2.11.5-windows-amd64-20261220-setup.exe) |
 | macOS Apple silicon | [Apple silicon DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.5/BeefTV-CanvasPro-v2.11.5-darwin-arm64-20261220.dmg) |
 | macOS Intel | [Intel DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.5/BeefTV-CanvasPro-v2.11.5-darwin-amd64-20261220.dmg) |
-| 567-model catalog | [Complete JSON model pack](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261222-claude56-s-v4-pack1/20261222-claude56-s-v4-pack1.json) |
+| 570-model catalog | [Complete JSON model pack](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261223-seed26-aistars-phase3-v1-pack1/20261223-seed26-aistars-phase3-v1-pack1.json) |
 | Catalog maintenance guide | [Engine 5 maintenance Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.5/beeftv-model-pack-maintenance-engine5.zip) |
 
 See the [v2.11.5 release](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.11.5) for desktop files, corresponding source and SHA256 checksums.
@@ -43,7 +43,7 @@ Agent budgets use CanvasPro credits. Token-billed or unpriced generation require
 
 1. Save your work. For a first installation, run the Windows installer or drag BeefTV from the matching DMG into Applications.
 2. Enter your own CanvasPro API key in Model Settings to load available models.
-3. Check for an application update in the sidebar. If you already use `20261222-claude56-s-v4-pack1`, keep your current catalog. For older catalogs, preview and apply the update in Model Settings or import the JSON file manually.
+3. Check for an application update in the sidebar. If you already use `20261223-seed26-aistars-phase3-v1-pack1`, keep your current catalog. For older catalogs, preview and apply the update in Model Settings or import the JSON file manually.
 
 Upgrades preserve projects, media, task history, keys, download proxies, ComfyUI and imported packs. Running tasks retain their original protocol snapshots. Application and catalog updates use separate signed channels. Checking a pack does not apply it automatically. Rollback is available. If your app already supports engine 5, you can update this catalog without reinstalling. Refreshing models does not replace the active pack.
 
@@ -51,7 +51,7 @@ Upgrades preserve projects, media, task history, keys, download proxies, ComfyUI
 
 - Browse featured templates by category with on-demand cover loading. Import canvas layouts with available assets and prompts. For video-only templates, use the preview as a reference for an Agent draft.
 - Work with multiple projects and windows. The 3D director stage can export up to 45 seconds across one or multiple shots.
-- The [online catalog](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/models-20261222-claude56-s-v4-pack1) includes 567 models, with 39 text, 62 image, 464 video and 2 audio models. The app retains CanvasPro protocols, multi-image editing, reference uploads, ComfyUI and download proxies.
+- The [online catalog](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/models-20261223-seed26-aistars-phase3-v1-pack1) includes 570 models, with 39 text, 62 image, 467 video and 2 audio models. The app retains CanvasPro protocols, multi-image editing, reference uploads, ComfyUI and download proxies.
 - Music and speech nodes support declarative controls, a searchable and filterable voice library, and free public audio samples. All returned tracks are saved and expanded. Interrupted downloads recover the original task without another generation submission.
 - Refresh and persist a shared model price catalog in settings. Nodes display the current quote, refresh feedback and a link to verify website prices. Amounts use two decimal places and parameter-based estimates. The service provider's bill is authoritative.
 - Upstream BeefTV login, top-up and balance entry points remain removed. Public installers, packs and source contain no user API keys, workspace databases or personal proxy settings.
