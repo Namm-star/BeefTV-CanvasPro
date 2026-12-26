@@ -13,13 +13,13 @@
 | 系统或文件 | 下载 |
 | --- | --- |
 | Android 手机 / 平板（ARM64） | [下载 0.1.4 预览版 APK](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/android-v0.1.4-preview/BeefTV-CanvasPro-Android-0.1.4-preview-arm64-v8a.apk) · [更新说明与源码](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/android-v0.1.4-preview) |
-| Windows x64 | [Windows 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.6/BeefTV-CanvasPro-v2.11.6-windows-amd64-20261223-setup.exe) |
-| macOS Apple 芯片 | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.6/BeefTV-CanvasPro-v2.11.6-darwin-arm64-20261223.dmg) |
-| macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.6/BeefTV-CanvasPro-v2.11.6-darwin-amd64-20261223.dmg) |
+| Windows x64 | [Windows 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.7/BeefTV-CanvasPro-v2.11.7-windows-amd64-20261226-setup.exe) |
+| macOS Apple 芯片 | [Apple 芯片安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.7/BeefTV-CanvasPro-v2.11.7-darwin-arm64-20261226.dmg) |
+| macOS Intel | [Intel 安装包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.7/BeefTV-CanvasPro-v2.11.7-darwin-amd64-20261226.dmg) |
 | 571 款模型配置 | [完整 JSON 配置包](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261225-suanli-b214-v1-pack1/20261225-suanli-b214-v1-pack1.json) |
-| 配置维护规范 | [引擎 5 维护 Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.6/beeftv-model-pack-maintenance-engine5.zip) |
+| 配置维护规范 | [引擎 5 维护 Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.7/beeftv-model-pack-maintenance-engine5.zip) |
 
-桌面版完整文件、对应源码与 SHA256 校验和见 [v2.11.6 发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.11.6)。
+桌面版完整文件、对应源码与 SHA256 校验和见 [v2.11.7 发布页](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.11.7)。
 
 ### 在线更新模型
 
@@ -35,7 +35,9 @@ Windows、macOS、Android 手机和平板共用一份签名模型配置包。桌
 
 ### 桌面版
 
-**桌面版 v2.11.6 更新了创作助手和任务详情。** 取回结果可沿用原任务。首次打开旧版助手会话时，应用会先在数据目录的 `backups/sessions-pre-v3` 下保存并校验数据库副本，再升级该会话。备份失败时请检查磁盘空间和目录权限后重试。备份含对话内容，请妥善保管。
+**桌面版 v2.11.7 修复了异步图片任务的失败提示。** 断网后可沿用原任务号继续取回。若服务端确认失败，请在任务详情查看原因。重新生成会提交新任务，费用状态不明时请先核对账单。
+
+首次打开旧版助手会话时，应用会先在数据目录的 `backups/sessions-pre-v3` 下保存并校验数据库副本，再升级该会话。备份失败时请检查磁盘空间和目录权限后重试。备份含对话内容，请妥善保管。
 
 Agent 的自动执行预算以 CanvasPro 积分计算。按 Token 计费或无法估价的生成任务需单独确认。Agent 对话另行计费，不占用生成预算。使用早期人民币预算的用户请重新设置积分额度。
 

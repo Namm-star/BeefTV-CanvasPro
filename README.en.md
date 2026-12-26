@@ -13,13 +13,13 @@ An independently maintained CanvasPro build based on [BeefTV v2.11.4 stable](htt
 | Platform or file | Download |
 | --- | --- |
 | Android phones and tablets (ARM64) | [Download the 0.1.4 preview APK](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/android-v0.1.4-preview/BeefTV-CanvasPro-Android-0.1.4-preview-arm64-v8a.apk) · [Release notes and source](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/android-v0.1.4-preview) |
-| Windows x64 | [Windows installer](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.6/BeefTV-CanvasPro-v2.11.6-windows-amd64-20261223-setup.exe) |
-| macOS Apple silicon | [Apple silicon DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.6/BeefTV-CanvasPro-v2.11.6-darwin-arm64-20261223.dmg) |
-| macOS Intel | [Intel DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.6/BeefTV-CanvasPro-v2.11.6-darwin-amd64-20261223.dmg) |
+| Windows x64 | [Windows installer](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.7/BeefTV-CanvasPro-v2.11.7-windows-amd64-20261226-setup.exe) |
+| macOS Apple silicon | [Apple silicon DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.7/BeefTV-CanvasPro-v2.11.7-darwin-arm64-20261226.dmg) |
+| macOS Intel | [Intel DMG](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.7/BeefTV-CanvasPro-v2.11.7-darwin-amd64-20261226.dmg) |
 | 571-model catalog | [Complete JSON model pack](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/models-20261225-suanli-b214-v1-pack1/20261225-suanli-b214-v1-pack1.json) |
-| Catalog maintenance guide | [Engine 5 maintenance Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.6/beeftv-model-pack-maintenance-engine5.zip) |
+| Catalog maintenance guide | [Engine 5 maintenance Skill](https://github.com/Namm-star/BeefTV-CanvasPro/releases/download/v2.11.7/beeftv-model-pack-maintenance-engine5.zip) |
 
-See the [v2.11.6 release](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.11.6) for desktop files, corresponding source and SHA256 checksums.
+See the [v2.11.7 release](https://github.com/Namm-star/BeefTV-CanvasPro/releases/tag/v2.11.7) for desktop files, corresponding source and SHA256 checksums.
 
 ### Update models online
 
@@ -35,7 +35,9 @@ Starting with 0.1.3, use Settings → App updates to check for and download new 
 
 ### Desktop
 
-**Desktop v2.11.6 updates the creative assistant and task details.** You can retrieve results using the original task. The first time you open an older assistant session, BeefTV saves and checks a local database snapshot under `backups/sessions-pre-v3` in the data directory before migration. If backup fails, check free space and folder permissions before retrying. Keep these backups private because they contain conversation history.
+**Desktop v2.11.7 clarifies failed image jobs.** After a network interruption, resume retrieval with the original task ID. If the service confirms failure, open task details for the reason. Regenerating creates a new request, so check your billing history first if the previous charge is unclear.
+
+The first time you open an older assistant session, BeefTV saves and checks a local database snapshot under `backups/sessions-pre-v3` in the data directory before migration. If backup fails, check free space and folder permissions before retrying. Keep these backups private because they contain conversation history.
 
 Agent budgets use CanvasPro credits. Token-billed or unpriced generation requires confirmation. Agent conversations are billed separately and do not count toward the generation budget. If you previously set a budget in CNY, set a new limit in credits.
 
