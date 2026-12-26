@@ -10,8 +10,8 @@ permissions:
 
 env:
   SOURCE_ASSET: BeefTV-CanvasPro-v2.11.7-20261226-source.tar.gz
-  SOURCE_SHA256: 80c65141e51ca51f6aab85012d018d2b7d9c8f7ef754c86b8e3758c5b70e9aee
-  SOURCE_COMMIT: bfa5a574dc1b8431bef7d4ab324debf667df871a
+  SOURCE_SHA256: ae9856d7a240d1f33e438dee4817e9f3520803179fdb4570cc41290464c028ec
+  SOURCE_COMMIT: c66e6303ece27d3f6fa738c16e5e0d5d8bb6269f
   RELEASE_TAG: v2.11.7
 
 jobs:
@@ -176,7 +176,7 @@ jobs:
           retention-days: 7
 
   document-contracts:
-    name: Verify all 325 document examples
+    name: Verify all 173 document examples
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
