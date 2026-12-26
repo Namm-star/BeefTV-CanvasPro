@@ -108,7 +108,18 @@ jobs:
         working-directory: source
         run: |
           set -euo pipefail
-          bash scripts/build-beeftv-release.sh
+          MACOSX_DEPLOYMENT_TARGET=11.0 bash scripts/build-beeftv-release.sh
+      - name: Verify Mach-O deployment targets
+        working-directory: source/backend/cmd/desktop/build/bin/BeefTV.app/Contents/MacOS
+        run: |
+          set -euo pipefail
+          for bin in BeefTV cli/beeftv; do
+            /usr/bin/xcrun vtool -show-build "$bin"
+            minver=$(/usr/bin/xcrun vtool -show-build "$bin" | awk '$1 == "minos" {print $2}')
+            limit=11
+            if [[ "$bin" == cli/* ]]; then limit=15; fi
+            python -c 'import sys; assert sys.argv[1] and (0,) < tuple(map(int,sys.argv[1].split("."))) <= (int(sys.argv[2]),0,0)' "$minver" "$limit"
+          done
       - name: Package native DMG
         timeout-minutes: 30
         working-directory: source
@@ -155,7 +166,19 @@ jobs:
         run: |
           set -euo pipefail
           test "$(gh api "repos/$GITHUB_REPOSITORY/releases/497926838" --jq '[.draft, .tag_name]|@tsv')" = "$(printf 'true\tv2.11.7')"
-          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" *.dmg *.zip *ffmpeg-${{ matrix.platform }}-sources.tar.gz SHA256SUMS-${{ matrix.platform }}.txt
+          gh api "repos/$GITHUB_REPOSITORY/releases/497926838" > "$RUNNER_TEMP/prior-draft.json"
+          python - "$RUNNER_TEMP/prior-draft.json" <<'PY'
+          import sys,json
+          r=json.load(open(sys.argv[1]))
+          assert r["draft"] and r["tag_name"]=="v2.11.7"
+          parts={a["name"]:a["digest"][7:] for a in r["assets"]}
+          assert "desktop-update.json" not in parts
+          assert parts["BeefTV-CanvasPro-v2.11.7-darwin-arm64-20261226.dmg"]=="74d139bceb3376165348bbfc1e7b9576d0858226555639bcbdf10ea63761e491"
+          assert parts["BeefTV-v2.11.7-darwin-arm64.zip"]=="365c5c8a4f1c85521623e37bd9bb13fa4ccf4e9b5c8e667be7f3e45a202ee455"
+          assert parts["SHA256SUMS-darwin-arm64.txt"]=="ab0f643f29148f0b3a20ba7e118620c5c2d210691652f50b5a4f34db1f0f6ecc"
+          assert parts["BeefTV-v2.11.7-ffmpeg-darwin-arm64-sources.tar.gz"]=="5b280f2fd0396723226d15b80e1492a330f6458cf7b143b474babaeb4d331203"
+          PY
+          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --clobber BeefTV-CanvasPro-v2.11.7-darwin-arm64-20261226.dmg BeefTV-v2.11.7-darwin-arm64.zip SHA256SUMS-darwin-arm64.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
